@@ -82,11 +82,14 @@ def project_key(name):
     return None
 
 
+ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+
+
 def run(argv, cwd, timeout):
     try:
         res = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout,
                              stdin=subprocess.DEVNULL, check=False, errors="replace")
-        out = (res.stdout or "") + (res.stderr or "")
+        out = ANSI.sub("", (res.stdout or "") + (res.stderr or ""))   # norminette colours its output
         return res.returncode, out[-MAX_OUT:]
     except subprocess.TimeoutExpired:
         return None, "timeout"
