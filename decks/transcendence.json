@@ -1,0 +1,72 @@
+{
+ "id": "transcendence",
+ "title": "ft_transcendence",
+ "category": "project",
+ "circle": 6,
+ "projects": [
+  "ft_transcendence",
+  "transcendence"
+ ],
+ "cards": [
+  {
+   "id": "tra1",
+   "notion": "Mots de passe",
+   "q": "Comment stocker les mots de passe ?",
+   "a": "Hachés avec un algorithme lent et salé (bcrypt, argon2), jamais en clair ni avec un simple hash rapide."
+  },
+  {
+   "id": "tra2",
+   "notion": "Injection SQL",
+   "q": "Comment se protéger des injections SQL ?",
+   "a": "Requêtes paramétrées (ou un ORM qui les utilise) : les données ne sont jamais concaténées dans la requête."
+  },
+  {
+   "id": "tra3",
+   "notion": "XSS",
+   "q": "Qu'est-ce qu'une faille XSS et comment l'éviter ?",
+   "a": "Du HTML ou JavaScript injecté par un utilisateur et exécuté chez un autre. On échappe toute donnée affichée et on évite innerHTML avec du contenu utilisateur."
+  },
+  {
+   "id": "tra4",
+   "notion": "HTTPS",
+   "q": "Pourquoi HTTPS et wss partout ?",
+   "a": "Pour chiffrer les échanges : sans TLS, identifiants et jetons circulent en clair."
+  },
+  {
+   "id": "tra5",
+   "notion": "Lancement",
+   "q": "Comment doit se lancer le projet ?",
+   "a": "En une seule commande (docker compose), depuis un clone propre, avec les secrets dans un .env non commité."
+  }
+ ],
+ "en": {
+  "title": "ft_transcendence",
+  "cards": {
+   "tra1": {
+    "notion": "Passwords",
+    "q": "How should passwords be stored?",
+    "a": "Hashed with a slow, salted algorithm (bcrypt, argon2), never in plain text or with a simple fast hash."
+   },
+   "tra2": {
+    "notion": "SQL injection",
+    "q": "How do you protect against SQL injection?",
+    "a": "Parameterised queries (or an ORM that uses them): data is never concatenated into the query."
+   },
+   "tra3": {
+    "notion": "XSS",
+    "q": "What is an XSS flaw and how do you avoid it?",
+    "a": "HTML or JavaScript injected by one user and run in another's browser. Escape every displayed value and avoid innerHTML with user content."
+   },
+   "tra4": {
+    "notion": "HTTPS",
+    "q": "Why HTTPS and wss everywhere?",
+    "a": "To encrypt the traffic: without TLS, credentials and tokens travel in clear text."
+   },
+   "tra5": {
+    "notion": "Launch",
+    "q": "How must the project start?",
+    "a": "With a single command (docker compose), from a clean clone, with the secrets in an uncommitted .env."
+   }
+  }
+ }
+}

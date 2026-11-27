@@ -1,0 +1,82 @@
+{
+ "id": "born2beroot",
+ "title": "Born2beroot",
+ "category": "project",
+ "circle": 1,
+ "projects": [
+  "born2beroot"
+ ],
+ "cards": [
+  {
+   "id": "bor1",
+   "notion": "Machine virtuelle",
+   "q": "Différence entre une VM et un conteneur ?",
+   "a": "Une VM émule une machine complète avec son propre noyau (hyperviseur). Un conteneur partage le noyau de l'hôte et isole seulement les processus (namespaces, cgroups)."
+  },
+  {
+   "id": "bor2",
+   "notion": "LVM",
+   "q": "À quoi sert LVM ?",
+   "a": "À créer des volumes logiques au-dessus des disques physiques : on peut redimensionner, ajouter de l'espace ou faire des snapshots sans repartitionner."
+  },
+  {
+   "id": "bor3",
+   "notion": "SSH",
+   "q": "Quelles règles SSH impose le sujet ?",
+   "a": "SSH sur le port 4242 uniquement, et connexion root interdite (PermitRootLogin no)."
+  },
+  {
+   "id": "bor4",
+   "notion": "Sudo",
+   "q": "Cite trois règles sudo du sujet.",
+   "a": "3 essais maximum, un message d'erreur personnalisé, journal des commandes dans /var/log/sudo/, requiretty, et un secure_path restreint."
+  },
+  {
+   "id": "bor5",
+   "notion": "Mots de passe",
+   "q": "Quelle politique de mot de passe demande le sujet ?",
+   "a": "Expiration à 30 jours, 2 jours minimum avant changement, avertissement 7 jours avant ; au moins 10 caractères avec majuscule, minuscule et chiffre, pas plus de 3 caractères identiques consécutifs, pas le login."
+  },
+  {
+   "id": "bor6",
+   "notion": "Monitoring",
+   "q": "Comment le script monitoring.sh est-il lancé toutes les 10 minutes ?",
+   "a": "Par cron (`*/10 * * * *` dans la crontab root), et il diffuse son résultat sur tous les terminaux avec wall."
+  }
+ ],
+ "en": {
+  "title": "Born2beroot",
+  "cards": {
+   "bor1": {
+    "notion": "Virtual machine",
+    "q": "Difference between a VM and a container?",
+    "a": "A VM emulates a whole machine with its own kernel (hypervisor). A container shares the host's kernel and only isolates processes (namespaces, cgroups)."
+   },
+   "bor2": {
+    "notion": "LVM",
+    "q": "What is LVM for?",
+    "a": "Creating logical volumes on top of physical disks: you can resize, add space or take snapshots without repartitioning."
+   },
+   "bor3": {
+    "notion": "SSH",
+    "q": "Which SSH rules does the subject require?",
+    "a": "SSH on port 4242 only, and root login forbidden (PermitRootLogin no)."
+   },
+   "bor4": {
+    "notion": "Sudo",
+    "q": "Name three sudo rules from the subject.",
+    "a": "3 attempts at most, a custom error message, commands logged in /var/log/sudo/, requiretty, and a restricted secure_path."
+   },
+   "bor5": {
+    "notion": "Passwords",
+    "q": "Which password policy does the subject ask for?",
+    "a": "Expiry after 30 days, 2 days minimum before a change, warning 7 days before; at least 10 characters with an uppercase letter, a lowercase letter and a digit, no more than 3 identical consecutive characters, not the login."
+   },
+   "bor6": {
+    "notion": "Monitoring",
+    "q": "How is monitoring.sh run every 10 minutes?",
+    "a": "By cron (`*/10 * * * *` in root's crontab), and it broadcasts its output to every terminal with wall."
+   }
+  }
+ }
+}

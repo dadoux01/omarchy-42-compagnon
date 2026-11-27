@@ -1,0 +1,82 @@
+{
+ "id": "threads",
+ "title": "Threads et mutex",
+ "projects": [
+  "philosophers"
+ ],
+ "cards": [
+  {
+   "id": "t1",
+   "notion": "Data race",
+   "q": "Qu'est-ce qu'une data race ?",
+   "a": "Deux threads accèdent à la même donnée en même temps, dont au moins un en écriture, sans synchronisation. Résultat imprévisible ; -fsanitize=thread la détecte."
+  },
+  {
+   "id": "t2",
+   "notion": "Mutex",
+   "q": "Que garantit un mutex verrouillé avec pthread_mutex_lock ?",
+   "a": "Un seul thread à la fois exécute la section entre lock et unlock. Les autres attendent au lock."
+  },
+  {
+   "id": "t3",
+   "notion": "Deadlock",
+   "q": "Comment les philosophes peuvent-ils tous se bloquer, et une parade simple ?",
+   "a": "Chacun prend sa fourchette gauche et attend la droite : attente circulaire. Parade : les philosophes pairs prennent d'abord la droite (ordre différent), ou on décale leur départ."
+  },
+  {
+   "id": "t4",
+   "notion": "pthread_join",
+   "q": "Différence entre pthread_join et pthread_detach ?",
+   "a": "join attend la fin du thread et libère ses ressources. detach rend le thread autonome : ses ressources sont libérées à sa fin, mais on ne peut plus l'attendre."
+  },
+  {
+   "id": "t5",
+   "notion": "Temps",
+   "q": "Pourquoi usleep(200) ne garantit pas une attente de 200 µs exactement ?",
+   "a": "usleep attend au moins la durée demandée, souvent plus (ordonnanceur). On fait de petites attentes en boucle en comparant avec gettimeofday pour rester précis."
+  },
+  {
+   "id": "t6",
+   "notion": "Mort d'un philosophe",
+   "q": "Pourquoi faut-il protéger par un mutex la lecture de « dernier repas » ?",
+   "a": "Le thread qui surveille la lit pendant que le philosophe l'écrit : sans mutex, c'est une data race, et la mort peut être détectée trop tard ou à tort."
+  }
+ ],
+ "category": "fundamentals",
+ "circle": 0,
+ "en": {
+  "title": "Threads and mutexes",
+  "cards": {
+   "t1": {
+    "notion": "Data race",
+    "q": "What is a data race?",
+    "a": "Two threads access the same data at the same time, at least one of them writing, without synchronisation. Unpredictable result; -fsanitize=thread detects it."
+   },
+   "t2": {
+    "notion": "Mutex",
+    "q": "What does a mutex locked with pthread_mutex_lock guarantee?",
+    "a": "Only one thread at a time runs the section between lock and unlock. The others wait at the lock."
+   },
+   "t3": {
+    "notion": "Deadlock",
+    "q": "How can all the philosophers get stuck, and a simple way out?",
+    "a": "Each takes their left fork and waits for the right one: a circular wait. Way out: even philosophers take the right fork first (different order), or their start is staggered."
+   },
+   "t4": {
+    "notion": "pthread_join",
+    "q": "Difference between pthread_join and pthread_detach?",
+    "a": "join waits for the thread to end and frees its resources. detach makes the thread independent: its resources are freed when it ends, but it can no longer be waited for."
+   },
+   "t5": {
+    "notion": "Time",
+    "q": "Why doesn't usleep(200) guarantee a 200 µs wait?",
+    "a": "usleep waits at least the requested time, often more (scheduler). Use short sleeps in a loop, checking gettimeofday, to stay precise."
+   },
+   "t6": {
+    "notion": "A philosopher's death",
+    "q": "Why protect the reading of \"last meal\" with a mutex?",
+    "a": "The monitoring thread reads it while the philosopher writes it: without a mutex it's a data race, and a death can be detected late or wrongly."
+   }
+  }
+ }
+}

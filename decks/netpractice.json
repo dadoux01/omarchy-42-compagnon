@@ -1,0 +1,104 @@
+{
+ "id": "netpractice",
+ "title": "NetPractice",
+ "projects": [
+  "netpractice"
+ ],
+ "cards": [
+  {
+   "id": "n1",
+   "notion": "Masque",
+   "q": "Combien d'adresses utilisables pour des hôtes dans un /26 ?",
+   "a": "Un /26 laisse 6 bits d'hôte : 2^6 = 64 adresses, moins l'adresse réseau et le broadcast = 62."
+  },
+  {
+   "id": "n2",
+   "notion": "Masque",
+   "q": "Écris /27 en notation décimale pointée.",
+   "a": "255.255.255.224 (27 bits à 1 : le dernier octet vaut 11100000 = 224)."
+  },
+  {
+   "id": "n3",
+   "notion": "Adresse réseau",
+   "q": "Adresse réseau et broadcast de 192.168.1.77/28 ?",
+   "a": "Les blocs font 16 : 64 à 79. Réseau 192.168.1.64, broadcast 192.168.1.79, hôtes 65 à 78."
+  },
+  {
+   "id": "n4",
+   "notion": "Même sous-réseau",
+   "q": "Deux machines peuvent-elles communiquer directement si elles ont des masques différents ?",
+   "a": "Seulement si chacune considère l'autre dans son propre réseau. Le plus sûr : même adresse réseau et même masque des deux côtés d'un lien."
+  },
+  {
+   "id": "n5",
+   "notion": "Routage",
+   "q": "Que signifie une route default (0.0.0.0/0) ?",
+   "a": "Elle s'applique à toute destination qu'aucune route plus précise ne couvre : le paquet part vers la passerelle indiquée."
+  },
+  {
+   "id": "n6",
+   "notion": "Passerelle",
+   "q": "Quelle condition doit remplir l'adresse de la passerelle (next hop) d'une route ?",
+   "a": "Elle doit être dans le même sous-réseau qu'une interface de la machine : on ne peut envoyer qu'à un voisin direct."
+  },
+  {
+   "id": "n7",
+   "notion": "Adresses privées",
+   "q": "Quelles sont les trois plages d'adresses privées ?",
+   "a": "10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16. Elles ne sont pas routées sur Internet."
+  },
+  {
+   "id": "n8",
+   "notion": "Switch et routeur",
+   "q": "Différence de rôle entre un switch et un routeur dans NetPractice ?",
+   "a": "Le switch relie des machines du même réseau sans adresse IP propre. Le routeur relie des réseaux différents : il a une interface (et une IP) par réseau."
+  }
+ ],
+ "category": "project",
+ "circle": 3,
+ "en": {
+  "title": "NetPractice",
+  "cards": {
+   "n1": {
+    "notion": "Mask",
+    "q": "How many addresses are usable for hosts in a /26?",
+    "a": "A /26 leaves 6 host bits: 2^6 = 64 addresses, minus the network address and the broadcast = 62."
+   },
+   "n2": {
+    "notion": "Mask",
+    "q": "Write /27 in dotted decimal.",
+    "a": "255.255.255.224 (27 bits set: the last byte is 11100000 = 224)."
+   },
+   "n3": {
+    "notion": "Network address",
+    "q": "Network and broadcast addresses of 192.168.1.77/28?",
+    "a": "Blocks of 16: 64 to 79. Network 192.168.1.64, broadcast 192.168.1.79, hosts 65 to 78."
+   },
+   "n4": {
+    "notion": "Same subnet",
+    "q": "Can two machines talk directly if they have different masks?",
+    "a": "Only if each considers the other part of its own network. Safest: the same network address and the same mask on both sides of a link."
+   },
+   "n5": {
+    "notion": "Routing",
+    "q": "What does a default route (0.0.0.0/0) mean?",
+    "a": "It applies to any destination no more specific route covers: the packet goes to the given gateway."
+   },
+   "n6": {
+    "notion": "Gateway",
+    "q": "What condition must a route's gateway (next hop) address meet?",
+    "a": "It must be in the same subnet as one of the machine's interfaces: you can only send to a direct neighbour."
+   },
+   "n7": {
+    "notion": "Private addresses",
+    "q": "What are the three private address ranges?",
+    "a": "10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. They aren't routed on the Internet."
+   },
+   "n8": {
+    "notion": "Switch and router",
+    "q": "Difference between a switch and a router in NetPractice?",
+    "a": "The switch connects machines on the same network and has no IP of its own. The router connects different networks: it has one interface (and one IP) per network."
+   }
+  }
+ }
+}

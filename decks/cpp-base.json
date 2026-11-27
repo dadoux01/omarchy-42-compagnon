@@ -1,0 +1,86 @@
+{
+ "id": "cpp-base",
+ "title": "C++ · modules 00 à 04",
+ "category": "project",
+ "circle": 4,
+ "projects": [
+  "cpp-module-00",
+  "cpp-module-01",
+  "cpp-module-02",
+  "cpp-module-03",
+  "cpp-module-04"
+ ],
+ "cards": [
+  {
+   "id": "cpp1",
+   "notion": "Forme canonique",
+   "q": "Quelles sont les quatre fonctions de la forme canonique orthodoxe ?",
+   "a": "Constructeur par défaut, constructeur de copie, opérateur d'affectation par copie, destructeur."
+  },
+  {
+   "id": "cpp2",
+   "notion": "Références",
+   "q": "Différence entre une référence et un pointeur ?",
+   "a": "Une référence doit être initialisée, ne peut pas être NULL ni changer de cible. Un pointeur peut être NULL et réassigné."
+  },
+  {
+   "id": "cpp3",
+   "notion": "const",
+   "q": "Que signifie `int getValue() const;` ?",
+   "a": "La méthode ne modifie pas l'objet : on peut l'appeler sur un objet const."
+  },
+  {
+   "id": "cpp4",
+   "notion": "Destructeur virtuel",
+   "q": "Pourquoi le destructeur d'une classe de base doit être virtuel ?",
+   "a": "Sinon `delete base_ptr;` sur un objet dérivé n'appelle que le destructeur de la base : fuite ou comportement indéfini."
+  },
+  {
+   "id": "cpp5",
+   "notion": "Classe abstraite",
+   "q": "Qu'est-ce qu'une classe abstraite en C++98 ?",
+   "a": "Une classe avec au moins une fonction virtuelle pure (`virtual void f() = 0;`). On ne peut pas l'instancier."
+  },
+  {
+   "id": "cpp6",
+   "notion": "Copie profonde",
+   "q": "Pourquoi une copie profonde dans Brain / Animal (module 04) ?",
+   "a": "Si l'objet possède un pointeur alloué, la copie par défaut copie le pointeur : deux objets partagent la même mémoire, et le second delete est un double free."
+  }
+ ],
+ "en": {
+  "title": "C++ · modules 00 to 04",
+  "cards": {
+   "cpp1": {
+    "notion": "Canonical form",
+    "q": "What are the four functions of the Orthodox Canonical Form?",
+    "a": "Default constructor, copy constructor, copy assignment operator, destructor."
+   },
+   "cpp2": {
+    "notion": "References",
+    "q": "Difference between a reference and a pointer?",
+    "a": "A reference must be initialised, can't be NULL and can't be reseated. A pointer can be NULL and reassigned."
+   },
+   "cpp3": {
+    "notion": "const",
+    "q": "What does `int getValue() const;` mean?",
+    "a": "The method doesn't modify the object: it can be called on a const object."
+   },
+   "cpp4": {
+    "notion": "Virtual destructor",
+    "q": "Why must a base class destructor be virtual?",
+    "a": "Otherwise `delete base_ptr;` on a derived object only calls the base destructor: leak or undefined behaviour."
+   },
+   "cpp5": {
+    "notion": "Abstract class",
+    "q": "What is an abstract class in C++98?",
+    "a": "A class with at least one pure virtual function (`virtual void f() = 0;`). It can't be instantiated."
+   },
+   "cpp6": {
+    "notion": "Deep copy",
+    "q": "Why a deep copy in Brain / Animal (module 04)?",
+    "a": "If the object owns an allocated pointer, the default copy copies the pointer: two objects share the same memory, and the second delete is a double free."
+   }
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "id": "algo",
+ "title": "Algorithmique · complexité et tri",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "push_swap"
+ ],
+ "cards": [
+  {
+   "id": "alg1",
+   "notion": "Complexité",
+   "q": "Que signifie O(n log n) ?",
+   "a": "Le nombre d'opérations croît comme n × log n : doubler n fait un peu plus que doubler le temps. C'est la complexité des bons tris par comparaison (tri fusion, tri rapide en moyenne)."
+  },
+  {
+   "id": "alg2",
+   "notion": "Complexité",
+   "q": "Pourquoi deux boucles imbriquées sur n éléments donnent O(n²) ?",
+   "a": "La boucle intérieure fait n tours pour chacun des n tours extérieurs : n × n opérations."
+  },
+  {
+   "id": "alg3",
+   "notion": "Tri",
+   "q": "Tri rapide : complexité moyenne et pire cas ?",
+   "a": "O(n log n) en moyenne, O(n²) dans le pire cas (pivot toujours mal choisi, par exemple sur un tableau déjà trié avec le premier élément comme pivot)."
+  },
+  {
+   "id": "alg4",
+   "notion": "Recherche",
+   "q": "Pourquoi la recherche dichotomique exige un tableau trié, et quelle complexité ?",
+   "a": "Elle élimine la moitié restante à chaque comparaison avec le milieu, ce qui suppose l'ordre. O(log n)."
+  },
+  {
+   "id": "alg5",
+   "notion": "Structures",
+   "q": "Pile ou file : laquelle est LIFO ?",
+   "a": "La pile (stack) : dernier entré, premier sorti. La file (queue) est FIFO."
+  },
+  {
+   "id": "alg6",
+   "notion": "Récursivité",
+   "q": "Que faut-il toujours dans une fonction récursive ?",
+   "a": "Un cas de base qui arrête la récursion, et un appel qui s'en rapproche. Sinon : débordement de pile (stack overflow)."
+  },
+  {
+   "id": "alg7",
+   "notion": "Radix",
+   "q": "Principe du tri radix binaire (utilisé dans push_swap) ?",
+   "a": "Trier selon chaque bit, du moins significatif au plus significatif, en gardant l'ordre relatif à chaque passe. Complexité O(n × nombre de bits)."
+  }
+ ],
+ "en": {
+  "title": "Algorithms · complexity and sorting",
+  "cards": {
+   "alg1": {
+    "notion": "Complexity",
+    "q": "What does O(n log n) mean?",
+    "a": "The number of operations grows like n × log n: doubling n a bit more than doubles the time. It's the complexity of good comparison sorts (merge sort, quicksort on average)."
+   },
+   "alg2": {
+    "notion": "Complexity",
+    "q": "Why do two nested loops over n elements give O(n²)?",
+    "a": "The inner loop runs n times for each of the n outer iterations: n × n operations."
+   },
+   "alg3": {
+    "notion": "Sorting",
+    "q": "Quicksort: average and worst-case complexity?",
+    "a": "O(n log n) on average, O(n²) in the worst case (a badly chosen pivot every time, e.g. an already sorted array with the first element as pivot)."
+   },
+   "alg4": {
+    "notion": "Search",
+    "q": "Why does binary search need a sorted array, and what is its complexity?",
+    "a": "It discards half of what's left at each comparison with the middle, which relies on the order. O(log n)."
+   },
+   "alg5": {
+    "notion": "Structures",
+    "q": "Stack or queue: which one is LIFO?",
+    "a": "The stack: last in, first out. The queue is FIFO."
+   },
+   "alg6": {
+    "notion": "Recursion",
+    "q": "What must a recursive function always have?",
+    "a": "A base case that stops the recursion, and a call that moves towards it. Otherwise: stack overflow."
+   },
+   "alg7": {
+    "notion": "Radix",
+    "q": "How does binary radix sort work (used in push_swap)?",
+    "a": "Sort by each bit, from least to most significant, keeping the relative order at each pass. Complexity O(n × number of bits)."
+   }
+  }
+ }
+}

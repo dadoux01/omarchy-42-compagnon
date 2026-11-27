@@ -1,0 +1,93 @@
+{
+ "id": "cub3d",
+ "title": "cub3D",
+ "projects": [
+  "cub3d"
+ ],
+ "cards": [
+  {
+   "id": "r1",
+   "notion": "Raycasting",
+   "q": "Principe du raycasting de cub3D en une phrase ?",
+   "a": "Pour chaque colonne de l'écran, on lance un rayon depuis le joueur ; la distance au premier mur touché donne la hauteur de la bande verticale à dessiner."
+  },
+  {
+   "id": "r2",
+   "notion": "DDA",
+   "q": "À quoi sert l'algorithme DDA ?",
+   "a": "Il avance le rayon case par case sur la grille, en passant à chaque fois la prochaine frontière verticale ou horizontale la plus proche, jusqu'à toucher un mur."
+  },
+  {
+   "id": "r3",
+   "notion": "Effet fisheye",
+   "q": "Pourquoi utiliser la distance perpendiculaire au plan caméra plutôt que la distance euclidienne ?",
+   "a": "La distance euclidienne est plus grande sur les bords de l'écran : les murs droits paraîtraient courbés (effet fisheye)."
+  },
+  {
+   "id": "r4",
+   "notion": "Vecteurs",
+   "q": "Que représentent les vecteurs dir et plane ?",
+   "a": "dir est la direction du regard ; plane est perpendiculaire et définit le champ de vision (|plane|/|dir| ≈ 0,66 pour environ 66°). Tourner = appliquer la même rotation aux deux."
+  },
+  {
+   "id": "r5",
+   "notion": "Textures",
+   "q": "Comment savoir quelle colonne de la texture afficher ?",
+   "a": "On calcule wallX, la position exacte du point d'impact sur le mur (partie fractionnaire), puis texX = wallX × largeur de la texture (avec inversion selon le côté touché)."
+  },
+  {
+   "id": "r6",
+   "notion": "Parsing de la carte",
+   "q": "Comment vérifier qu'une carte .cub est fermée ?",
+   "a": "Toute case marchable (0 ou joueur) ne doit toucher ni le bord ni un espace vide : on teste ses voisins, ou on fait un flood fill depuis le joueur qui ne doit jamais sortir."
+  },
+  {
+   "id": "r7",
+   "notion": "MiniLibX",
+   "q": "Pourquoi dessiner dans une image puis l'afficher, plutôt que mlx_pixel_put ?",
+   "a": "mlx_pixel_put envoie chaque pixel au serveur X : très lent. On écrit dans le buffer d'une image (mlx_get_data_addr) et on l'affiche en une fois avec mlx_put_image_to_window."
+  }
+ ],
+ "category": "project",
+ "circle": 4,
+ "en": {
+  "title": "cub3D",
+  "cards": {
+   "r1": {
+    "notion": "Raycasting",
+    "q": "cub3D's raycasting in one sentence?",
+    "a": "For each screen column, cast a ray from the player; the distance to the first wall hit gives the height of the vertical strip to draw."
+   },
+   "r2": {
+    "notion": "DDA",
+    "q": "What is the DDA algorithm for?",
+    "a": "It moves the ray cell by cell across the grid, each time crossing the nearest next vertical or horizontal boundary, until it hits a wall."
+   },
+   "r3": {
+    "notion": "Fisheye effect",
+    "q": "Why use the distance perpendicular to the camera plane rather than the Euclidean distance?",
+    "a": "The Euclidean distance is larger at the screen edges: straight walls would look curved (fisheye effect)."
+   },
+   "r4": {
+    "notion": "Vectors",
+    "q": "What do the dir and plane vectors represent?",
+    "a": "dir is the viewing direction; plane is perpendicular and sets the field of view (|plane|/|dir| ≈ 0.66 for about 66°). Turning = applying the same rotation to both."
+   },
+   "r5": {
+    "notion": "Textures",
+    "q": "How do you know which texture column to draw?",
+    "a": "Compute wallX, the exact position of the hit on the wall (fractional part), then texX = wallX × texture width (flipped depending on the side hit)."
+   },
+   "r6": {
+    "notion": "Map parsing",
+    "q": "How do you check a .cub map is closed?",
+    "a": "No walkable cell (0 or player) may touch the edge or an empty space: check its neighbours, or flood fill from the player without ever leaving the map."
+   },
+   "r7": {
+    "notion": "MiniLibX",
+    "q": "Why draw into an image then show it, rather than mlx_pixel_put?",
+    "a": "mlx_pixel_put sends each pixel to the X server: very slow. Write into an image buffer (mlx_get_data_addr) and show it at once with mlx_put_image_to_window."
+   }
+  }
+ }
+}

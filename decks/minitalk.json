@@ -1,0 +1,71 @@
+{
+ "id": "minitalk",
+ "title": "minitalk",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "minitalk"
+ ],
+ "cards": [
+  {
+   "id": "min1",
+   "notion": "Signaux",
+   "q": "Quels signaux le sujet autorise-t-il pour communiquer ?",
+   "a": "Seulement SIGUSR1 et SIGUSR2 : on transmet donc la chaîne bit par bit."
+  },
+  {
+   "id": "min2",
+   "notion": "PID",
+   "q": "Comment le client sait-il à qui envoyer ?",
+   "a": "Le serveur affiche son PID au démarrage ; le client le reçoit en argument et utilise kill(pid, signal)."
+  },
+  {
+   "id": "min3",
+   "notion": "Signaux non empilés",
+   "q": "Pourquoi envoyer trop vite fait perdre des bits ?",
+   "a": "Un signal standard déjà en attente n'est pas empilé : deux SIGUSR1 rapprochés peuvent n'en faire qu'un. D'où une pause ou un accusé de réception."
+  },
+  {
+   "id": "min4",
+   "notion": "sigaction",
+   "q": "Quel avantage de sigaction avec SA_SIGINFO pour le serveur ?",
+   "a": "Le handler reçoit un siginfo_t avec si_pid : le serveur connaît l'expéditeur et peut lui répondre (accusé de réception, bonus)."
+  },
+  {
+   "id": "min5",
+   "notion": "Reconstitution",
+   "q": "Comment reconstruire un caractère à partir des bits ?",
+   "a": "Décaler et ajouter : c = (c << 1) | bit à chaque signal ; après 8 bits, on affiche le caractère et on remet à zéro."
+  }
+ ],
+ "en": {
+  "title": "minitalk",
+  "cards": {
+   "min1": {
+    "notion": "Signals",
+    "q": "Which signals does the subject allow for communicating?",
+    "a": "Only SIGUSR1 and SIGUSR2: so the string is sent bit by bit."
+   },
+   "min2": {
+    "notion": "PID",
+    "q": "How does the client know where to send?",
+    "a": "The server prints its PID when it starts; the client gets it as an argument and uses kill(pid, signal)."
+   },
+   "min3": {
+    "notion": "Signals don't queue",
+    "q": "Why does sending too fast lose bits?",
+    "a": "A standard signal already pending isn't queued: two close SIGUSR1 can become one. Hence a pause, or an acknowledgement."
+   },
+   "min4": {
+    "notion": "sigaction",
+    "q": "What does sigaction with SA_SIGINFO give the server?",
+    "a": "The handler gets a siginfo_t with si_pid: the server knows the sender and can reply (acknowledgement, bonus)."
+   },
+   "min5": {
+    "notion": "Rebuilding",
+    "q": "How do you rebuild a character from bits?",
+    "a": "Shift and add: c = (c << 1) | bit on each signal; after 8 bits, print the character and reset."
+   }
+  }
+ }
+}

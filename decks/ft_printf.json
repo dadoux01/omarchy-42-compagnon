@@ -1,0 +1,71 @@
+{
+ "id": "ft_printf",
+ "title": "ft_printf",
+ "category": "project",
+ "circle": 1,
+ "projects": [
+  "ft_printf"
+ ],
+ "cards": [
+  {
+   "id": "ft_1",
+   "notion": "Variadiques",
+   "q": "Pourquoi `va_arg(ap, char)` est une erreur pour %c ?",
+   "a": "Les arguments variadiques subissent la promotion : un char est passé comme int. On lit `va_arg(ap, int)` puis on convertit."
+  },
+  {
+   "id": "ft_2",
+   "notion": "Conversions",
+   "q": "Quelles conversions demande la partie obligatoire ?",
+   "a": "%c %s %p %d %i %u %x %X %%."
+  },
+  {
+   "id": "ft_3",
+   "notion": "Pointeurs",
+   "q": "Comment afficher %p, et que donne printf avec un pointeur NULL sous Linux ?",
+   "a": "En hexadécimal minuscule préfixé de 0x, à partir d'un unsigned long. La glibc affiche (nil) pour NULL : à comparer avec le printf de ta machine."
+  },
+  {
+   "id": "ft_4",
+   "notion": "Valeur de retour",
+   "q": "Que doit retourner ft_printf ?",
+   "a": "Le nombre de caractères écrits (comme printf), ou -1 en cas d'erreur d'écriture."
+  },
+  {
+   "id": "ft_5",
+   "notion": "INT_MIN",
+   "q": "Pourquoi afficher -2147483648 avec %d demande une précaution ?",
+   "a": "-INT_MIN ne tient pas dans un int (dépassement). On passe par un long, ou on traite ce cas à part."
+  }
+ ],
+ "en": {
+  "title": "ft_printf",
+  "cards": {
+   "ft_1": {
+    "notion": "Variadic functions",
+    "q": "Why is `va_arg(ap, char)` wrong for %c?",
+    "a": "Variadic arguments are promoted: a char is passed as an int. Read `va_arg(ap, int)` then convert."
+   },
+   "ft_2": {
+    "notion": "Conversions",
+    "q": "Which conversions does the mandatory part ask for?",
+    "a": "%c %s %p %d %i %u %x %X %%."
+   },
+   "ft_3": {
+    "notion": "Pointers",
+    "q": "How do you print %p, and what does printf print for a NULL pointer on Linux?",
+    "a": "In lowercase hexadecimal prefixed with 0x, from an unsigned long. glibc prints (nil) for NULL: compare with your machine's printf."
+   },
+   "ft_4": {
+    "notion": "Return value",
+    "q": "What must ft_printf return?",
+    "a": "The number of characters written (like printf), or -1 if a write fails."
+   },
+   "ft_5": {
+    "notion": "INT_MIN",
+    "q": "Why does printing -2147483648 with %d need care?",
+    "a": "-INT_MIN doesn't fit in an int (overflow). Go through a long, or handle that case separately."
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "id": "binaire",
+ "title": "Binaire et opérations sur les bits",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "minitalk",
+  "push_swap",
+  "netpractice"
+ ],
+ "cards": [
+  {
+   "id": "bin1",
+   "notion": "Base 2",
+   "q": "Combien vaut 0b1011 en décimal et en hexadécimal ?",
+   "a": "11, soit 0xB."
+  },
+  {
+   "id": "bin2",
+   "notion": "Masques",
+   "q": "Comment tester si le bit n de x est à 1 ?",
+   "a": "(x >> n) & 1, ou x & (1 << n)."
+  },
+  {
+   "id": "bin3",
+   "notion": "Complément à deux",
+   "q": "Comment est représenté -1 sur 8 bits ?",
+   "a": "11111111 (0xFF) : on inverse les bits de 1 et on ajoute 1."
+  },
+  {
+   "id": "bin4",
+   "notion": "Débordement",
+   "q": "Que se passe-t-il pour INT_MAX + 1 en C ?",
+   "a": "Dépassement d'un entier signé : comportement indéfini en C (souvent INT_MIN en pratique, mais rien n'est garanti). Avec des unsigned, le résultat revient à 0, c'est défini."
+  },
+  {
+   "id": "bin5",
+   "notion": "Décalages",
+   "q": "À quoi équivaut x << 3 pour un entier positif ?",
+   "a": "x × 8 (2³), tant que le résultat tient dans le type."
+  },
+  {
+   "id": "bin6",
+   "notion": "Endianness",
+   "q": "Qu'est-ce que le little-endian ?",
+   "a": "L'octet de poids faible est stocké à l'adresse la plus basse. C'est le cas des processeurs x86 ; les réseaux utilisent l'ordre big-endian (htons, htonl)."
+  }
+ ],
+ "en": {
+  "title": "Binary and bitwise operations",
+  "cards": {
+   "bin1": {
+    "notion": "Base 2",
+    "q": "What is 0b1011 in decimal and in hexadecimal?",
+    "a": "11, i.e. 0xB."
+   },
+   "bin2": {
+    "notion": "Masks",
+    "q": "How do you test whether bit n of x is 1?",
+    "a": "(x >> n) & 1, or x & (1 << n)."
+   },
+   "bin3": {
+    "notion": "Two's complement",
+    "q": "How is -1 represented on 8 bits?",
+    "a": "11111111 (0xFF): invert the bits of 1 and add 1."
+   },
+   "bin4": {
+    "notion": "Overflow",
+    "q": "What happens for INT_MAX + 1 in C?",
+    "a": "Signed integer overflow: undefined behaviour in C (often INT_MIN in practice, but nothing is guaranteed). With unsigned types, the result wraps to 0, which is defined."
+   },
+   "bin5": {
+    "notion": "Shifts",
+    "q": "What is x << 3 for a positive integer?",
+    "a": "x × 8 (2³), as long as the result fits in the type."
+   },
+   "bin6": {
+    "notion": "Endianness",
+    "q": "What is little-endian?",
+    "a": "The least significant byte is stored at the lowest address. x86 processors work this way; networks use big-endian order (htons, htonl)."
+   }
+  }
+ }
+}

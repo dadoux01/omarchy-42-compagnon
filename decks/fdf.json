@@ -1,0 +1,71 @@
+{
+ "id": "fdf",
+ "title": "FdF",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "fdf"
+ ],
+ "cards": [
+  {
+   "id": "fdf1",
+   "notion": "Projection",
+   "q": "Formule de la projection isométrique classique ?",
+   "a": "x' = (x − y) · cos(30°), y' = (x + y) · sin(30°) − z."
+  },
+  {
+   "id": "fdf2",
+   "notion": "Bresenham",
+   "q": "Pourquoi l'algorithme de Bresenham ?",
+   "a": "Il trace une ligne entre deux points avec des entiers seulement, en choisissant à chaque pas le pixel le plus proche de la droite idéale."
+  },
+  {
+   "id": "fdf3",
+   "notion": "Carte",
+   "q": "Que contient une carte .fdf ?",
+   "a": "Une grille de hauteurs (z), éventuellement suivies d'une couleur (,0xFF0000). Toutes les lignes doivent avoir la même largeur."
+  },
+  {
+   "id": "fdf4",
+   "notion": "Image",
+   "q": "Pourquoi dessiner dans une image plutôt que pixel par pixel ?",
+   "a": "mlx_pixel_put est très lent ; écrire dans le buffer de l'image puis l'afficher une fois par frame est bien plus rapide."
+  },
+  {
+   "id": "fdf5",
+   "notion": "Fermeture",
+   "q": "Quels événements doivent fermer la fenêtre proprement ?",
+   "a": "ESC et la croix rouge (événement 17), en libérant la mémoire."
+  }
+ ],
+ "en": {
+  "title": "FdF",
+  "cards": {
+   "fdf1": {
+    "notion": "Projection",
+    "q": "Formula of the classic isometric projection?",
+    "a": "x' = (x − y) · cos(30°), y' = (x + y) · sin(30°) − z."
+   },
+   "fdf2": {
+    "notion": "Bresenham",
+    "q": "Why Bresenham's algorithm?",
+    "a": "It draws a line between two points using integers only, choosing at each step the pixel closest to the ideal line."
+   },
+   "fdf3": {
+    "notion": "Map",
+    "q": "What does an .fdf map contain?",
+    "a": "A grid of heights (z), possibly followed by a colour (,0xFF0000). Every line must have the same width."
+   },
+   "fdf4": {
+    "notion": "Image",
+    "q": "Why draw into an image rather than pixel by pixel?",
+    "a": "mlx_pixel_put is very slow; writing into the image buffer and showing it once per frame is much faster."
+   },
+   "fdf5": {
+    "notion": "Closing",
+    "q": "Which events must close the window cleanly?",
+    "a": "ESC and the red cross (event 17), freeing the memory."
+   }
+  }
+ }
+}

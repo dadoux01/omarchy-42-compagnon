@@ -1,0 +1,71 @@
+{
+ "id": "minirt",
+ "title": "miniRT",
+ "category": "project",
+ "circle": 4,
+ "projects": [
+  "minirt"
+ ],
+ "cards": [
+  {
+   "id": "min1",
+   "notion": "Intersection sphère",
+   "q": "Comment trouve-t-on l'intersection d'un rayon et d'une sphère ?",
+   "a": "En remplaçant le point du rayon O + tD dans l'équation |P − C|² = r² : on obtient une équation du second degré en t. La plus petite racine positive est l'impact."
+  },
+  {
+   "id": "min2",
+   "notion": "Éclairage diffus",
+   "q": "Formule de l'éclairage diffus (Lambert) ?",
+   "a": "Intensité ∝ max(0, N · L), avec N la normale et L la direction vers la lumière, toutes deux normalisées."
+  },
+  {
+   "id": "min3",
+   "notion": "Ombres",
+   "q": "Comment savoir si un point est à l'ombre ?",
+   "a": "Lancer un rayon du point vers la lumière : si un objet est touché avant la lumière, le point est dans l'ombre. Décaler un peu le départ (epsilon) pour éviter l'acné d'ombre."
+  },
+  {
+   "id": "min4",
+   "notion": "Fichier .rt",
+   "q": "Quels éléments uniques doit contenir une scène .rt ?",
+   "a": "A (lumière ambiante), C (caméra) et L (lumière), une seule fois chacun ; puis des objets sp, pl, cy."
+  },
+  {
+   "id": "min5",
+   "notion": "Caméra",
+   "q": "Comment construire le rayon d'un pixel ?",
+   "a": "À partir de l'orientation de la caméra et de son FOV : on calcule la taille de l'écran virtuel à distance 1, puis la direction vers le pixel, normalisée."
+  }
+ ],
+ "en": {
+  "title": "miniRT",
+  "cards": {
+   "min1": {
+    "notion": "Sphere intersection",
+    "q": "How do you find where a ray hits a sphere?",
+    "a": "Put the ray's point O + tD into the equation |P − C|² = r²: you get a quadratic equation in t. The smallest positive root is the hit."
+   },
+   "min2": {
+    "notion": "Diffuse lighting",
+    "q": "Formula for diffuse (Lambert) lighting?",
+    "a": "Intensity ∝ max(0, N · L), with N the normal and L the direction to the light, both normalised."
+   },
+   "min3": {
+    "notion": "Shadows",
+    "q": "How do you know whether a point is in shadow?",
+    "a": "Cast a ray from the point to the light: if an object is hit before the light, the point is in shadow. Offset the start a little (epsilon) to avoid shadow acne."
+   },
+   "min4": {
+    "notion": ".rt file",
+    "q": "Which unique elements must an .rt scene contain?",
+    "a": "A (ambient light), C (camera) and L (light), once each; then objects sp, pl, cy."
+   },
+   "min5": {
+    "notion": "Camera",
+    "q": "How do you build a pixel's ray?",
+    "a": "From the camera's orientation and FOV: compute the size of the virtual screen at distance 1, then the direction to the pixel, normalised."
+   }
+  }
+ }
+}

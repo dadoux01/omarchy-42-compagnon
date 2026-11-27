@@ -1,0 +1,71 @@
+{
+ "id": "so_long",
+ "title": "so_long",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "so_long"
+ ],
+ "cards": [
+  {
+   "id": "so_1",
+   "notion": "Carte",
+   "q": "Quels caractères et quelles règles pour une carte .ber ?",
+   "a": "0 sol, 1 mur, C objet, E sortie, P départ. Rectangulaire, entourée de murs, exactement une sortie et un départ, au moins un objet."
+  },
+  {
+   "id": "so_2",
+   "notion": "Chemin valide",
+   "q": "Comment vérifier que la carte est faisable ?",
+   "a": "Flood fill sur une copie depuis P : tous les C et la sortie E doivent être atteints."
+  },
+  {
+   "id": "so_3",
+   "notion": "Fermeture",
+   "q": "Comment fermer proprement avec la croix rouge ?",
+   "a": "mlx_hook sur l'événement 17 (DestroyNotify) vers une fonction qui libère tout et quitte. ESC aussi doit fermer."
+  },
+  {
+   "id": "so_4",
+   "notion": "Compteur",
+   "q": "Où afficher le nombre de mouvements ?",
+   "a": "Dans le terminal à chaque mouvement (partie obligatoire) ; à l'écran en bonus."
+  },
+  {
+   "id": "so_5",
+   "notion": "Images",
+   "q": "Comment charger un sprite .xpm ?",
+   "a": "mlx_xpm_file_to_image(mlx, chemin, &largeur, &hauteur), puis mlx_put_image_to_window. Vérifier que le retour n'est pas NULL."
+  }
+ ],
+ "en": {
+  "title": "so_long",
+  "cards": {
+   "so_1": {
+    "notion": "Map",
+    "q": "Which characters and rules for a .ber map?",
+    "a": "0 floor, 1 wall, C collectible, E exit, P start. Rectangular, surrounded by walls, exactly one exit and one start, at least one collectible."
+   },
+   "so_2": {
+    "notion": "Valid path",
+    "q": "How do you check the map can be finished?",
+    "a": "Flood fill on a copy from P: every C and the exit E must be reached."
+   },
+   "so_3": {
+    "notion": "Closing",
+    "q": "How do you close cleanly with the red cross?",
+    "a": "mlx_hook on event 17 (DestroyNotify) to a function that frees everything and exits. ESC must close too."
+   },
+   "so_4": {
+    "notion": "Counter",
+    "q": "Where do you show the number of moves?",
+    "a": "In the terminal on each move (mandatory); on screen as a bonus."
+   },
+   "so_5": {
+    "notion": "Images",
+    "q": "How do you load an .xpm sprite?",
+    "a": "mlx_xpm_file_to_image(mlx, path, &width, &height), then mlx_put_image_to_window. Check the return isn't NULL."
+   }
+  }
+ }
+}

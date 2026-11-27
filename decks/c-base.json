@@ -1,0 +1,136 @@
+{
+ "id": "c-base",
+ "title": "C · mémoire et pointeurs",
+ "projects": [
+  "libft",
+  "ft_printf",
+  "get_next_line",
+  "push_swap",
+  "so_long",
+  "fdf",
+  "fract-ol",
+  "cub3d",
+  "minishell",
+  "pipex",
+  "philosophers"
+ ],
+ "cards": [
+  {
+   "id": "c1",
+   "notion": "Pointeurs",
+   "q": "Que vaut sizeof(p) pour `char *p = \"hello\";` sur une machine 64 bits, et pourquoi pas 6 ?",
+   "a": "8 : c'est la taille du pointeur, pas de la chaîne. sizeof(\"hello\") vaudrait 6 (5 lettres + '\\0')."
+  },
+  {
+   "id": "c2",
+   "notion": "Pointeurs",
+   "q": "Différence entre `char *s = \"abc\";` et `char s[] = \"abc\";` ?",
+   "a": "Le premier pointe vers une chaîne littérale en lecture seule (la modifier = comportement indéfini). Le second est un tableau local de 4 octets, modifiable."
+  },
+  {
+   "id": "c3",
+   "notion": "Allocation",
+   "q": "Pourquoi `malloc(ft_strlen(s))` pour copier une chaîne est un bug ?",
+   "a": "Il manque l'octet du '\\0' final : il faut ft_strlen(s) + 1. Sinon on écrit hors du bloc alloué."
+  },
+  {
+   "id": "c4",
+   "notion": "Allocation",
+   "q": "Que faire si malloc retourne NULL au milieu d'un ft_split ?",
+   "a": "Libérer tout ce qui a déjà été alloué (les mots précédents puis le tableau) et retourner NULL. Sinon : fuite mémoire."
+  },
+  {
+   "id": "c5",
+   "notion": "Allocation",
+   "q": "Que se passe-t-il après `free(p);` si on fait `free(p);` une seconde fois ?",
+   "a": "Double free : comportement indéfini, souvent un crash (abort). Bonne pratique : `p = NULL;` après free, car free(NULL) ne fait rien."
+  },
+  {
+   "id": "c6",
+   "notion": "Variables statiques",
+   "q": "Pourquoi get_next_line utilise une variable `static` ?",
+   "a": "Elle garde sa valeur entre deux appels : on y conserve ce qui a été lu après le '\\n' pour le prochain appel."
+  },
+  {
+   "id": "c7",
+   "notion": "Variadiques",
+   "q": "Quelles macros permettent de lire les arguments de ft_printf, et dans quel ordre ?",
+   "a": "va_start(ap, format), puis va_arg(ap, type) pour chaque argument, et va_end(ap) à la fin. Le type passé à va_arg doit correspondre à l'argument promu (int pour un char)."
+  },
+  {
+   "id": "c8",
+   "notion": "Makefile",
+   "q": "Qu'est-ce qu'un relink et comment l'éviter ?",
+   "a": "Relancer `make` reconstruit le binaire alors que rien n'a changé. On l'évite en faisant dépendre $(NAME) de fichiers réels (les .o), jamais d'une règle .PHONY."
+  },
+  {
+   "id": "c9",
+   "notion": "Norme",
+   "q": "Cite quatre limites de la Norme 42 sur les fonctions.",
+   "a": "25 lignes max par fonction, 4 paramètres max, 5 variables déclarées max, 5 fonctions max par fichier .c."
+  },
+  {
+   "id": "c10",
+   "notion": "Pointeurs",
+   "q": "À quoi sert un pointeur de pointeur (`char **`) dans une fonction qui doit modifier un pointeur de l'appelant ?",
+   "a": "Le C passe tout par valeur : pour changer le pointeur de l'appelant, il faut son adresse. `void f(char **p) { *p = malloc(...); }` modifie bien le pointeur d'origine."
+  }
+ ],
+ "category": "fundamentals",
+ "circle": 0,
+ "en": {
+  "title": "C · memory and pointers",
+  "cards": {
+   "c1": {
+    "notion": "Pointers",
+    "q": "What is sizeof(p) for `char *p = \"hello\";` on a 64-bit machine, and why not 6?",
+    "a": "8: it's the size of the pointer, not of the string. sizeof(\"hello\") would be 6 (5 letters + '\\0')."
+   },
+   "c2": {
+    "notion": "Pointers",
+    "q": "Difference between `char *s = \"abc\";` and `char s[] = \"abc\";`?",
+    "a": "The first points to a read-only string literal (modifying it is undefined behaviour). The second is a local, writable 4-byte array."
+   },
+   "c3": {
+    "notion": "Allocation",
+    "q": "Why is `malloc(ft_strlen(s))` to copy a string a bug?",
+    "a": "It forgets the byte for the final '\\0': you need ft_strlen(s) + 1. Otherwise you write past the allocated block."
+   },
+   "c4": {
+    "notion": "Allocation",
+    "q": "What to do if malloc returns NULL halfway through ft_split?",
+    "a": "Free everything already allocated (the previous words, then the array) and return NULL. Otherwise: a memory leak."
+   },
+   "c5": {
+    "notion": "Allocation",
+    "q": "What happens after `free(p);` if you call `free(p);` again?",
+    "a": "Double free: undefined behaviour, often a crash (abort). Good habit: `p = NULL;` after free, since free(NULL) does nothing."
+   },
+   "c6": {
+    "notion": "Static variables",
+    "q": "Why does get_next_line use a `static` variable?",
+    "a": "It keeps its value between calls: it stores what was read after the '\\n' for the next call."
+   },
+   "c7": {
+    "notion": "Variadic functions",
+    "q": "Which macros read ft_printf's arguments, and in what order?",
+    "a": "va_start(ap, format), then va_arg(ap, type) for each argument, and va_end(ap) at the end. The type given to va_arg must match the promoted argument (int for a char)."
+   },
+   "c8": {
+    "notion": "Makefile",
+    "q": "What is a relink and how do you avoid it?",
+    "a": "Running `make` again rebuilds the binary although nothing changed. Avoid it by making $(NAME) depend on real files (the .o), never on a .PHONY rule."
+   },
+   "c9": {
+    "notion": "Norm",
+    "q": "Name four limits the 42 Norm puts on functions.",
+    "a": "At most 25 lines per function, 4 parameters, 5 declared variables, and 5 functions per .c file."
+   },
+   "c10": {
+    "notion": "Pointers",
+    "q": "What is a pointer to pointer (`char **`) for, in a function that must change the caller's pointer?",
+    "a": "C passes everything by value: to change the caller's pointer, you need its address. `void f(char **p) { *p = malloc(...); }` does change the original pointer."
+   }
+  }
+ }
+}

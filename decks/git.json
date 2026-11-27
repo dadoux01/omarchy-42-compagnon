@@ -1,0 +1,80 @@
+{
+ "id": "git",
+ "title": "Git · bases",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [],
+ "cards": [
+  {
+   "id": "git1",
+   "notion": "Zones",
+   "q": "Quelles sont les trois zones d'un dépôt Git ?",
+   "a": "Le répertoire de travail, l'index (staging, rempli par git add) et l'historique (les commits)."
+  },
+  {
+   "id": "git2",
+   "notion": "Annuler",
+   "q": "Différence entre git restore fichier et git restore --staged fichier ?",
+   "a": "Le premier annule les modifications locales du fichier. Le second le retire seulement de l'index, sans toucher au contenu."
+  },
+  {
+   "id": "git3",
+   "notion": "Historique",
+   "q": "Pourquoi un mot de passe commité puis supprimé reste dangereux ?",
+   "a": "Il est toujours dans l'historique (git log -p) : il faut le changer, et réécrire l'historique si le dépôt est partagé."
+  },
+  {
+   "id": "git4",
+   "notion": "Branches",
+   "q": "Qu'est-ce qu'une branche dans Git ?",
+   "a": "Un simple pointeur vers un commit, qui avance à chaque nouveau commit fait sur elle."
+  },
+  {
+   "id": "git5",
+   "notion": "Rendu",
+   "q": "Comment vérifier ce qui sera vraiment rendu sur Vogsphere ?",
+   "a": "git ls-files (fichiers suivis) et git status, puis cloner le dépôt ailleurs et compiler depuis ce clone propre."
+  },
+  {
+   "id": "git6",
+   "notion": "Ignorer",
+   "q": "Un fichier déjà suivi est ajouté au .gitignore : est-il ignoré ?",
+   "a": "Non, .gitignore ne concerne que les fichiers non suivis. Il faut d'abord git rm --cached fichier."
+  }
+ ],
+ "en": {
+  "title": "Git · basics",
+  "cards": {
+   "git1": {
+    "notion": "Areas",
+    "q": "What are the three areas of a Git repository?",
+    "a": "The working directory, the index (staging, filled by git add) and the history (the commits)."
+   },
+   "git2": {
+    "notion": "Undo",
+    "q": "Difference between git restore file and git restore --staged file?",
+    "a": "The first discards the local changes to the file. The second only removes it from the index, without touching its content."
+   },
+   "git3": {
+    "notion": "History",
+    "q": "Why is a password committed then deleted still dangerous?",
+    "a": "It's still in the history (git log -p): change it, and rewrite the history if the repository is shared."
+   },
+   "git4": {
+    "notion": "Branches",
+    "q": "What is a branch in Git?",
+    "a": "Just a pointer to a commit, which moves forward with each new commit made on it."
+   },
+   "git5": {
+    "notion": "Turn-in",
+    "q": "How do you check what will really be turned in on Vogsphere?",
+    "a": "git ls-files (tracked files) and git status, then clone the repository elsewhere and build from that clean clone."
+   },
+   "git6": {
+    "notion": "Ignoring",
+    "q": "A file already tracked is added to .gitignore: is it ignored?",
+    "a": "No, .gitignore only applies to untracked files. Run git rm --cached file first."
+   }
+  }
+ }
+}

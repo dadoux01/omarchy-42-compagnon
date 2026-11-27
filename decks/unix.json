@@ -1,0 +1,107 @@
+{
+ "id": "unix",
+ "title": "Unix · processus et descripteurs",
+ "projects": [
+  "pipex",
+  "minishell",
+  "minitalk",
+  "get_next_line"
+ ],
+ "cards": [
+  {
+   "id": "u1",
+   "notion": "fork",
+   "q": "Que retourne fork() au père, au fils, et en cas d'erreur ?",
+   "a": "Au père : le PID du fils. Au fils : 0. En cas d'erreur : -1 (pas de fils créé)."
+  },
+  {
+   "id": "u2",
+   "notion": "execve",
+   "q": "Que se passe-t-il après un execve() réussi ?",
+   "a": "Le processus est remplacé par le nouveau programme : le code qui suit execve n'est jamais exécuté. Il ne s'exécute que si execve échoue."
+  },
+  {
+   "id": "u3",
+   "notion": "pipe",
+   "q": "Pourquoi faut-il fermer les extrémités inutilisées d'un pipe dans chaque processus ?",
+   "a": "Le lecteur ne reçoit EOF que quand toutes les extrémités d'écriture sont fermées. Une écriture restée ouverte bloque la commande suivante (ex. `cat | ls` qui ne se termine pas)."
+  },
+  {
+   "id": "u4",
+   "notion": "dup2",
+   "q": "Que fait dup2(fd, STDOUT_FILENO) ?",
+   "a": "Le descripteur 1 devient une copie de fd : tout ce qui est écrit sur la sortie standard va dans fd. On ferme ensuite fd, devenu inutile."
+  },
+  {
+   "id": "u5",
+   "notion": "waitpid",
+   "q": "Comment récupérer le code de retour d'un fils avec waitpid ?",
+   "a": "waitpid(pid, &status, 0), puis WIFEXITED(status) et WEXITSTATUS(status). S'il a été tué par un signal : WIFSIGNALED et WTERMSIG (bash renvoie alors 128 + n°)."
+  },
+  {
+   "id": "u6",
+   "notion": "Processus zombies",
+   "q": "Qu'est-ce qu'un processus zombie ?",
+   "a": "Un fils terminé dont le père n'a pas encore récupéré le statut avec wait/waitpid. Il garde une entrée dans la table des processus."
+  },
+  {
+   "id": "u7",
+   "notion": "Signaux",
+   "q": "Pourquoi ne faut-il faire que des opérations async-signal-safe dans un handler ?",
+   "a": "Le signal peut interrompre n'importe quelle instruction, même au milieu d'un malloc ou d'un printf : rappeler ces fonctions peut corrompre leur état. On se limite à write ou à modifier une variable volatile sig_atomic_t."
+  },
+  {
+   "id": "u8",
+   "notion": "Descripteurs",
+   "q": "Quels sont les trois descripteurs ouverts au lancement d'un programme ?",
+   "a": "0 : entrée standard (stdin), 1 : sortie standard (stdout), 2 : sortie d'erreur (stderr)."
+  }
+ ],
+ "category": "fundamentals",
+ "circle": 0,
+ "en": {
+  "title": "Unix · processes and file descriptors",
+  "cards": {
+   "u1": {
+    "notion": "fork",
+    "q": "What does fork() return to the parent, to the child, and on error?",
+    "a": "To the parent: the child's PID. To the child: 0. On error: -1 (no child created)."
+   },
+   "u2": {
+    "notion": "execve",
+    "q": "What happens after a successful execve()?",
+    "a": "The process is replaced by the new program: the code after execve never runs. It only runs if execve fails."
+   },
+   "u3": {
+    "notion": "pipe",
+    "q": "Why close the unused ends of a pipe in each process?",
+    "a": "The reader only gets EOF when every write end is closed. A write end left open blocks the next command (e.g. `cat | ls` never ends)."
+   },
+   "u4": {
+    "notion": "dup2",
+    "q": "What does dup2(fd, STDOUT_FILENO) do?",
+    "a": "Descriptor 1 becomes a copy of fd: everything written to standard output goes to fd. Then close fd, which is no longer needed."
+   },
+   "u5": {
+    "notion": "waitpid",
+    "q": "How do you get a child's exit code with waitpid?",
+    "a": "waitpid(pid, &status, 0), then WIFEXITED(status) and WEXITSTATUS(status). If a signal killed it: WIFSIGNALED and WTERMSIG (bash then returns 128 + number)."
+   },
+   "u6": {
+    "notion": "Zombie processes",
+    "q": "What is a zombie process?",
+    "a": "A finished child whose parent hasn't collected its status with wait/waitpid yet. It keeps an entry in the process table."
+   },
+   "u7": {
+    "notion": "Signals",
+    "q": "Why should a signal handler only use async-signal-safe operations?",
+    "a": "A signal can interrupt any instruction, even in the middle of malloc or printf: calling them again can corrupt their state. Stick to write or setting a volatile sig_atomic_t."
+   },
+   "u8": {
+    "notion": "File descriptors",
+    "q": "Which three descriptors are open when a program starts?",
+    "a": "0: standard input (stdin), 1: standard output (stdout), 2: standard error (stderr)."
+   }
+  }
+ }
+}

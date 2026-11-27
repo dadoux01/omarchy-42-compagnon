@@ -1,0 +1,85 @@
+{
+ "id": "reseau",
+ "title": "Réseau · TCP, sockets et HTTP",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "webserv",
+  "ft_irc",
+  "ft_transcendence",
+  "netpractice"
+ ],
+ "cards": [
+  {
+   "id": "res1",
+   "notion": "TCP et UDP",
+   "q": "Différence entre TCP et UDP ?",
+   "a": "TCP : connexion, ordre et livraison garantis, contrôle de flux. UDP : datagrammes sans garantie, plus léger."
+  },
+  {
+   "id": "res2",
+   "notion": "Sockets",
+   "q": "Quelles fonctions pour un serveur TCP, dans l'ordre ?",
+   "a": "socket, setsockopt (SO_REUSEADDR), bind, listen, puis accept pour chaque client ; enfin recv/send."
+  },
+  {
+   "id": "res3",
+   "notion": "Flux",
+   "q": "Pourquoi un recv peut-il renvoyer un message incomplet ?",
+   "a": "TCP est un flux d'octets, pas de messages : un envoi peut arriver en plusieurs morceaux, ou plusieurs envois en un seul. Il faut accumuler et découper soi-même."
+  },
+  {
+   "id": "res4",
+   "notion": "HTTP",
+   "q": "Quelle est la structure d'une requête HTTP/1.1 ?",
+   "a": "Une ligne de requête (`GET /index.html HTTP/1.1`), des en-têtes (Host est obligatoire), une ligne vide, puis un corps éventuel."
+  },
+  {
+   "id": "res5",
+   "notion": "Codes HTTP",
+   "q": "Que signifient 301, 404, 413 et 500 ?",
+   "a": "301 redirection permanente, 404 ressource introuvable, 413 corps de requête trop grand, 500 erreur interne du serveur."
+  },
+  {
+   "id": "res6",
+   "notion": "DNS et ports",
+   "q": "Que se passe-t-il quand on tape localhost:8080 dans un navigateur ?",
+   "a": "localhost est résolu en 127.0.0.1, le navigateur ouvre une connexion TCP vers le port 8080 et envoie une requête HTTP."
+  }
+ ],
+ "en": {
+  "title": "Networking · TCP, sockets and HTTP",
+  "cards": {
+   "res1": {
+    "notion": "TCP and UDP",
+    "q": "Difference between TCP and UDP?",
+    "a": "TCP: connection, guaranteed order and delivery, flow control. UDP: datagrams with no guarantee, lighter."
+   },
+   "res2": {
+    "notion": "Sockets",
+    "q": "Which functions, in order, for a TCP server?",
+    "a": "socket, setsockopt (SO_REUSEADDR), bind, listen, then accept for each client; finally recv/send."
+   },
+   "res3": {
+    "notion": "Stream",
+    "q": "Why can a recv return an incomplete message?",
+    "a": "TCP is a byte stream, not messages: one send can arrive in several pieces, or several sends in one. You must buffer and split yourself."
+   },
+   "res4": {
+    "notion": "HTTP",
+    "q": "What does an HTTP/1.1 request look like?",
+    "a": "A request line (`GET /index.html HTTP/1.1`), headers (Host is required), an empty line, then an optional body."
+   },
+   "res5": {
+    "notion": "HTTP codes",
+    "q": "What do 301, 404, 413 and 500 mean?",
+    "a": "301 permanent redirect, 404 resource not found, 413 request body too large, 500 internal server error."
+   },
+   "res6": {
+    "notion": "DNS and ports",
+    "q": "What happens when you type localhost:8080 in a browser?",
+    "a": "localhost resolves to 127.0.0.1, the browser opens a TCP connection to port 8080 and sends an HTTP request."
+   }
+  }
+ }
+}

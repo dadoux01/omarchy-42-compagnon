@@ -1,0 +1,71 @@
+{
+ "id": "fract-ol",
+ "title": "fract-ol",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "fract-ol"
+ ],
+ "cards": [
+  {
+   "id": "fra1",
+   "notion": "Mandelbrot",
+   "q": "Comment décide-t-on si un point c appartient à l'ensemble de Mandelbrot ?",
+   "a": "On itère z(n+1) = z(n)² + c depuis z0 = 0. Si |z| dépasse 2, la suite diverge : le point n'y est pas. Sinon après N itérations, on le considère dedans."
+  },
+  {
+   "id": "fra2",
+   "notion": "Julia",
+   "q": "Différence entre Julia et Mandelbrot ?",
+   "a": "Julia : c est une constante et z0 est le point du pixel. Mandelbrot : z0 = 0 et c est le point du pixel."
+  },
+  {
+   "id": "fra3",
+   "notion": "Couleurs",
+   "q": "Comment colorer une fractale ?",
+   "a": "Selon le nombre d'itérations avant de dépasser |z| > 2 : une palette indexée par ce nombre."
+  },
+  {
+   "id": "fra4",
+   "notion": "Zoom",
+   "q": "Comment zoomer vers la souris ?",
+   "a": "Convertir la position de la souris en coordonnées complexes, réduire l'échelle, puis recentrer pour que ce point reste sous la souris."
+  },
+  {
+   "id": "fra5",
+   "notion": "Optimisation",
+   "q": "Pourquoi tester |z|² > 4 plutôt que |z| > 2 ?",
+   "a": "Même condition sans racine carrée : re² + im² > 4 est beaucoup plus rapide."
+  }
+ ],
+ "en": {
+  "title": "fract-ol",
+  "cards": {
+   "fra1": {
+    "notion": "Mandelbrot",
+    "q": "How do you decide whether a point c belongs to the Mandelbrot set?",
+    "a": "Iterate z(n+1) = z(n)² + c from z0 = 0. If |z| goes above 2, the sequence diverges: the point isn't in it. Otherwise, after N iterations, it's considered inside."
+   },
+   "fra2": {
+    "notion": "Julia",
+    "q": "Difference between Julia and Mandelbrot?",
+    "a": "Julia: c is a constant and z0 is the pixel's point. Mandelbrot: z0 = 0 and c is the pixel's point."
+   },
+   "fra3": {
+    "notion": "Colours",
+    "q": "How do you colour a fractal?",
+    "a": "By the number of iterations before |z| > 2: a palette indexed by that number."
+   },
+   "fra4": {
+    "notion": "Zoom",
+    "q": "How do you zoom towards the mouse?",
+    "a": "Convert the mouse position to complex coordinates, shrink the scale, then recentre so that point stays under the mouse."
+   },
+   "fra5": {
+    "notion": "Optimisation",
+    "q": "Why test |z|² > 4 rather than |z| > 2?",
+    "a": "Same condition without a square root: re² + im² > 4 is much faster."
+   }
+  }
+ }
+}

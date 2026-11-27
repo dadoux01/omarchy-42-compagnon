@@ -1,0 +1,71 @@
+{
+ "id": "exams",
+ "title": "Exams",
+ "category": "project",
+ "circle": 7,
+ "projects": [
+  "exam"
+ ],
+ "cards": [
+  {
+   "id": "exa1",
+   "notion": "Méthode",
+   "q": "Que faire avant d'écrire la moindre ligne à l'exam ?",
+   "a": "Lire le sujet en entier, noter les fonctions autorisées et le prototype exact, et repérer les cas limites annoncés."
+  },
+  {
+   "id": "exa2",
+   "notion": "Tests",
+   "q": "Comment tester sans moulinette ?",
+   "a": "Écrire un petit main avec les cas limites (vide, négatifs, INT_MIN, chaîne vide) avant de rendre ; une erreur coûte du temps d'attente."
+  },
+  {
+   "id": "exa3",
+   "notion": "Rendu",
+   "q": "Pourquoi vérifier le nom du fichier et du dossier ?",
+   "a": "La correction automatique cherche un chemin exact : un nom faux vaut 0, même avec un code juste."
+  },
+  {
+   "id": "exa4",
+   "notion": "Norme",
+   "q": "La norme est-elle vérifiée à l'exam ?",
+   "a": "Non, mais la compilation se fait avec -Wall -Wextra -Werror : un warning fait échouer l'exercice."
+  },
+  {
+   "id": "exa5",
+   "notion": "Gestion du temps",
+   "q": "Que faire si un exercice bloque ?",
+   "a": "Respirer, relire le sujet et l'exemple de sortie, simplifier, et tester sur les exemples du sujet. Le temps restant est souvent plus large qu'on ne le croit."
+  }
+ ],
+ "en": {
+  "title": "Exams",
+  "cards": {
+   "exa1": {
+    "notion": "Method",
+    "q": "What should you do before writing a single line at the exam?",
+    "a": "Read the whole subject, note the allowed functions and the exact prototype, and spot the edge cases it mentions."
+   },
+   "exa2": {
+    "notion": "Testing",
+    "q": "How do you test without the grader?",
+    "a": "Write a small main with the edge cases (empty, negatives, INT_MIN, empty string) before turning in; a fail costs waiting time."
+   },
+   "exa3": {
+    "notion": "Turn-in",
+    "q": "Why check the file and folder names?",
+    "a": "Automatic grading looks for an exact path: a wrong name scores 0, even with correct code."
+   },
+   "exa4": {
+    "notion": "Norm",
+    "q": "Is the Norm checked at the exam?",
+    "a": "No, but it compiles with -Wall -Wextra -Werror: a warning fails the exercise."
+   },
+   "exa5": {
+    "notion": "Time",
+    "q": "What to do if an exercise blocks you?",
+    "a": "Breathe, reread the subject and the sample output, simplify, and test on the subject's examples. The time left is often more than it feels."
+   }
+  }
+ }
+}

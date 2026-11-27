@@ -1,0 +1,71 @@
+{
+ "id": "pipex",
+ "title": "pipex",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "pipex"
+ ],
+ "cards": [
+  {
+   "id": "pip1",
+   "notion": "Comportement",
+   "q": "Que doit reproduire `./pipex file1 cmd1 cmd2 file2` ?",
+   "a": "`< file1 cmd1 | cmd2 > file2` dans le shell."
+  },
+  {
+   "id": "pip2",
+   "notion": "PATH",
+   "q": "Comment trouver l'exécutable de `ls` ?",
+   "a": "Lire la variable PATH dans envp, la découper sur ':', et tester chaque dossier + \"/ls\" avec access(chemin, X_OK)."
+  },
+  {
+   "id": "pip3",
+   "notion": "Fermeture des fd",
+   "q": "Pourquoi cmd2 peut-il ne jamais se terminer ?",
+   "a": "Une extrémité d'écriture du pipe reste ouverte (dans le père ou dans l'autre fils) : cmd2 n'obtient jamais EOF."
+  },
+  {
+   "id": "pip4",
+   "notion": "Code de retour",
+   "q": "Quel code de retour doit rendre pipex ?",
+   "a": "Celui de la dernière commande, comme le shell (127 si elle est introuvable)."
+  },
+  {
+   "id": "pip5",
+   "notion": "Bonus",
+   "q": "Que fait `./pipex here_doc LIMITER cmd1 cmd2 file` ?",
+   "a": "Comme `cmd1 << LIMITER | cmd2 >> file` : lecture de stdin jusqu'à LIMITER, et ajout en fin de fichier au lieu d'écraser."
+  }
+ ],
+ "en": {
+  "title": "pipex",
+  "cards": {
+   "pip1": {
+    "notion": "Behaviour",
+    "q": "What must `./pipex file1 cmd1 cmd2 file2` reproduce?",
+    "a": "`< file1 cmd1 | cmd2 > file2` in the shell."
+   },
+   "pip2": {
+    "notion": "PATH",
+    "q": "How do you find the executable for `ls`?",
+    "a": "Read the PATH variable from envp, split it on ':', and test each folder + \"/ls\" with access(path, X_OK)."
+   },
+   "pip3": {
+    "notion": "Closing fds",
+    "q": "Why might cmd2 never finish?",
+    "a": "A write end of the pipe is still open (in the parent or the other child): cmd2 never gets EOF."
+   },
+   "pip4": {
+    "notion": "Exit code",
+    "q": "Which exit code must pipex return?",
+    "a": "The last command's, like the shell (127 if it can't be found)."
+   },
+   "pip5": {
+    "notion": "Bonus",
+    "q": "What does `./pipex here_doc LIMITER cmd1 cmd2 file` do?",
+    "a": "Like `cmd1 << LIMITER | cmd2 >> file`: reads stdin up to LIMITER, and appends to the file instead of overwriting it."
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "debug",
+ "title": "Débogage · gdb et valgrind",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "libft",
+  "get_next_line",
+  "minishell",
+  "cub3d",
+  "philosophers"
+ ],
+ "cards": [
+  {
+   "id": "deb1",
+   "notion": "Symboles",
+   "q": "Pourquoi compiler avec -g pour déboguer ?",
+   "a": "Les informations de débogage permettent à gdb et valgrind d'afficher les fichiers, lignes et noms de variables."
+  },
+  {
+   "id": "deb2",
+   "notion": "gdb",
+   "q": "Quelles commandes gdb pour trouver d'où vient un segfault ?",
+   "a": "run, puis bt (backtrace) pour la pile d'appels, frame N pour remonter, print var pour inspecter."
+  },
+  {
+   "id": "deb3",
+   "notion": "valgrind",
+   "q": "Différence entre « definitely lost » et « still reachable » ?",
+   "a": "Definitely lost : plus aucun pointeur vers le bloc, c'est une vraie fuite. Still reachable : un pointeur existe encore à la sortie (global, static) ; on le libère quand même à 42."
+  },
+  {
+   "id": "deb4",
+   "notion": "Sanitizers",
+   "q": "Que détecte -fsanitize=address ?",
+   "a": "Accès hors limites (tas, pile, globales), use-after-free, double free, et fuites à la sortie (LeakSanitizer)."
+  },
+  {
+   "id": "deb5",
+   "notion": "Valeurs non initialisées",
+   "q": "Quel message valgrind signale l'usage d'une variable non initialisée ?",
+   "a": "« Conditional jump or move depends on uninitialised value(s) ». --track-origins=yes indique d'où vient la valeur."
+  },
+  {
+   "id": "deb6",
+   "notion": "Méthode",
+   "q": "Quelle première étape avant de corriger un bug ?",
+   "a": "Le reproduire de façon fiable avec la plus petite entrée possible."
+  }
+ ],
+ "en": {
+  "title": "Debugging · gdb and valgrind",
+  "cards": {
+   "deb1": {
+    "notion": "Symbols",
+    "q": "Why compile with -g to debug?",
+    "a": "Debug information lets gdb and valgrind show files, lines and variable names."
+   },
+   "deb2": {
+    "notion": "gdb",
+    "q": "Which gdb commands find where a segfault comes from?",
+    "a": "run, then bt (backtrace) for the call stack, frame N to go up, print var to inspect."
+   },
+   "deb3": {
+    "notion": "valgrind",
+    "q": "Difference between \"definitely lost\" and \"still reachable\"?",
+    "a": "Definitely lost: no pointer to the block remains, it's a real leak. Still reachable: a pointer still exists at exit (global, static); at 42 you free it anyway."
+   },
+   "deb4": {
+    "notion": "Sanitizers",
+    "q": "What does -fsanitize=address detect?",
+    "a": "Out-of-bounds accesses (heap, stack, globals), use-after-free, double free, and leaks at exit (LeakSanitizer)."
+   },
+   "deb5": {
+    "notion": "Uninitialised values",
+    "q": "Which valgrind message reports the use of an uninitialised variable?",
+    "a": "\"Conditional jump or move depends on uninitialised value(s)\". --track-origins=yes shows where the value comes from."
+   },
+   "deb6": {
+    "notion": "Method",
+    "q": "What's the first step before fixing a bug?",
+    "a": "Reproducing it reliably with the smallest possible input."
+   }
+  }
+ }
+}

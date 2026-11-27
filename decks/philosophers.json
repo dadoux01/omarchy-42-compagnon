@@ -1,0 +1,72 @@
+{
+ "id": "philosophers",
+ "title": "philosophers",
+ "category": "project",
+ "circle": 3,
+ "projects": [
+  "philosophers",
+  "philo"
+ ],
+ "cards": [
+  {
+   "id": "phi1",
+   "notion": "Arguments",
+   "q": "Quels arguments prend ./philo ?",
+   "a": "number_of_philosophers time_to_die time_to_eat time_to_sleep [number_of_times_each_philosopher_must_eat], durées en millisecondes."
+  },
+  {
+   "id": "phi2",
+   "notion": "Mort",
+   "q": "En combien de temps la mort doit-elle être affichée ?",
+   "a": "Au plus 10 ms après le moment réel de la mort, et plus aucun message après."
+  },
+  {
+   "id": "phi3",
+   "notion": "Un seul philosophe",
+   "q": "Que doit-il se passer avec 1 philosophe ?",
+   "a": "Il n'a qu'une fourchette : il ne peut pas manger et meurt après time_to_die."
+  },
+  {
+   "id": "phi4",
+   "notion": "Affichage",
+   "q": "Pourquoi protéger printf par un mutex ?",
+   "a": "Sinon deux messages peuvent se mélanger, ou un message s'afficher après la mort."
+  },
+  {
+   "id": "phi5",
+   "notion": "Bonus",
+   "q": "Qu'est-ce qui change dans le bonus ?",
+   "a": "Un processus par philosophe et des sémaphores (sem_open) pour les fourchettes, posées au milieu de la table."
+  }
+ ],
+ "en": {
+  "title": "philosophers",
+  "cards": {
+   "phi1": {
+    "notion": "Arguments",
+    "q": "Which arguments does ./philo take?",
+    "a": "number_of_philosophers time_to_die time_to_eat time_to_sleep [number_of_times_each_philosopher_must_eat], durations in milliseconds."
+   },
+   "phi2": {
+    "notion": "Death",
+    "q": "How quickly must a death be printed?",
+    "a": "At most 10 ms after the actual time of death, and no message after it."
+   },
+   "phi3": {
+    "notion": "A single philosopher",
+    "q": "What must happen with 1 philosopher?",
+    "a": "There's only one fork: they can't eat and die after time_to_die."
+   },
+   "phi4": {
+    "notion": "Output",
+    "q": "Why protect printf with a mutex?",
+    "a": "Otherwise two messages can mix, or a message can appear after the death."
+   },
+   "phi5": {
+    "notion": "Bonus",
+    "q": "What changes in the bonus?",
+    "a": "One process per philosopher, and semaphores (sem_open) for the forks, placed in the middle of the table."
+   }
+  }
+ }
+}

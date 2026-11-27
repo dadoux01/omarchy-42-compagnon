@@ -1,0 +1,71 @@
+{
+ "id": "webserv",
+ "title": "webserv",
+ "category": "project",
+ "circle": 5,
+ "projects": [
+  "webserv"
+ ],
+ "cards": [
+  {
+   "id": "web1",
+   "notion": "poll",
+   "q": "Quelle règle d'or pour les entrées-sorties ?",
+   "a": "Un seul poll() (ou équivalent) pour toutes les I/O, sockets d'écoute comprises, et jamais de read/write sans que poll l'ait autorisé. Le serveur ne doit jamais bloquer."
+  },
+  {
+   "id": "web2",
+   "notion": "errno",
+   "q": "Pourquoi est-il interdit de regarder errno après read/write ?",
+   "a": "Le sujet l'interdit pour forcer à se fier à poll : on ne réessaie pas en boucle sur EAGAIN."
+  },
+  {
+   "id": "web3",
+   "notion": "Méthodes",
+   "q": "Quelles méthodes HTTP au minimum ?",
+   "a": "GET, POST et DELETE."
+  },
+  {
+   "id": "web4",
+   "notion": "Corps de requête",
+   "q": "Comment savoir où s'arrête le corps d'une requête ?",
+   "a": "Avec Content-Length, ou avec Transfer-Encoding: chunked (blocs préfixés de leur taille en hexadécimal, terminés par un bloc de taille 0)."
+  },
+  {
+   "id": "web5",
+   "notion": "CGI",
+   "q": "Comment le serveur transmet-il la requête à un CGI ?",
+   "a": "Par des variables d'environnement (REQUEST_METHOD, QUERY_STRING, CONTENT_LENGTH…) et le corps sur l'entrée standard du CGI ; la réponse revient sur sa sortie standard."
+  }
+ ],
+ "en": {
+  "title": "webserv",
+  "cards": {
+   "web1": {
+    "notion": "poll",
+    "q": "What is the golden rule for I/O?",
+    "a": "A single poll() (or equivalent) for all I/O, listening sockets included, and never a read/write without poll's go-ahead. The server must never block."
+   },
+   "web2": {
+    "notion": "errno",
+    "q": "Why is checking errno after read/write forbidden?",
+    "a": "The subject forbids it to make you rely on poll: no retrying in a loop on EAGAIN."
+   },
+   "web3": {
+    "notion": "Methods",
+    "q": "Which HTTP methods at minimum?",
+    "a": "GET, POST and DELETE."
+   },
+   "web4": {
+    "notion": "Request body",
+    "q": "How do you know where a request body ends?",
+    "a": "With Content-Length, or with Transfer-Encoding: chunked (blocks prefixed with their size in hexadecimal, ending with a size-0 block)."
+   },
+   "web5": {
+    "notion": "CGI",
+    "q": "How does the server pass the request to a CGI?",
+    "a": "Through environment variables (REQUEST_METHOD, QUERY_STRING, CONTENT_LENGTH…) and the body on the CGI's standard input; the response comes back on its standard output."
+   }
+  }
+ }
+}

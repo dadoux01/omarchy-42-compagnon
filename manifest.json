@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "42-compagnon",
+  "name": "42 Compagnon",
+  "version": "0.6.0",
+  "author": "Michael",
+  "description": "A study companion for 42 students: pomodoro focus sessions, your 42 project, Blackhole, evaluations and events from the intra, exam registration reminders, and a daily check-in. Read only; everything stays on your machine.",
+  "license": "MIT",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "42 Compagnon",
+    "description": "Pomodoro timer in the bar; click for your week and check-in",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "centerBegin",
+    "defaults": {
+      "showLandmark": true
+    },
+    "schema": [
+      {
+        "key": "showLandmark",
+        "type": "boolean",
+        "label": "Show project and deadline in the bar",
+        "defaultValue": true,
+        "description": "Everything else is set in the panel (gear icon)."
+      }
+    ]
+  }
+}

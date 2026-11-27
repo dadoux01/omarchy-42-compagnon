@@ -1,0 +1,82 @@
+{
+ "id": "inception",
+ "title": "Inception",
+ "category": "project",
+ "circle": 5,
+ "projects": [
+  "inception"
+ ],
+ "cards": [
+  {
+   "id": "inc1",
+   "notion": "Images",
+   "q": "Peut-on utiliser l'image officielle wordpress ou nginx ?",
+   "a": "Non : chaque service a son Dockerfile, construit depuis l'avant-dernière version stable d'Alpine ou de Debian. Pas de tag latest."
+  },
+  {
+   "id": "inc2",
+   "notion": "Point d'entrée",
+   "q": "Quel est le seul point d'entrée de l'infrastructure ?",
+   "a": "NGINX, sur le port 443, en TLSv1.2 ou TLSv1.3 uniquement."
+  },
+  {
+   "id": "inc3",
+   "notion": "PID 1",
+   "q": "Pourquoi `tail -f`, `sleep infinity` ou `while true` sont interdits ?",
+   "a": "Ce sont des boucles artificielles : le processus principal du conteneur (PID 1) doit être le vrai service, lancé au premier plan."
+  },
+  {
+   "id": "inc4",
+   "notion": "Volumes",
+   "q": "Où doivent être les données persistantes ?",
+   "a": "Deux volumes (base de données et fichiers du site WordPress), stockés dans /home/<login>/data sur la machine hôte."
+  },
+  {
+   "id": "inc5",
+   "notion": "Secrets",
+   "q": "Où mettre les mots de passe ?",
+   "a": "Dans des variables d'environnement (.env) ou des Docker secrets, jamais dans un Dockerfile, et jamais commités."
+  },
+  {
+   "id": "inc6",
+   "notion": "Réseau",
+   "q": "Pourquoi `network: host` et `links:` sont interdits ?",
+   "a": "Le sujet impose un réseau Docker dédié entre les conteneurs ; host supprimerait l'isolation et links est obsolète."
+  }
+ ],
+ "en": {
+  "title": "Inception",
+  "cards": {
+   "inc1": {
+    "notion": "Images",
+    "q": "Can you use the official wordpress or nginx image?",
+    "a": "No: each service has its own Dockerfile, built from the penultimate stable version of Alpine or Debian. No latest tag."
+   },
+   "inc2": {
+    "notion": "Entry point",
+    "q": "What is the infrastructure's only entry point?",
+    "a": "NGINX, on port 443, with TLSv1.2 or TLSv1.3 only."
+   },
+   "inc3": {
+    "notion": "PID 1",
+    "q": "Why are `tail -f`, `sleep infinity` or `while true` forbidden?",
+    "a": "They're artificial loops: the container's main process (PID 1) must be the real service, run in the foreground."
+   },
+   "inc4": {
+    "notion": "Volumes",
+    "q": "Where must the persistent data live?",
+    "a": "Two volumes (the database and the WordPress site files), stored in /home/<login>/data on the host machine."
+   },
+   "inc5": {
+    "notion": "Secrets",
+    "q": "Where do the passwords go?",
+    "a": "In environment variables (.env) or Docker secrets, never in a Dockerfile, and never committed."
+   },
+   "inc6": {
+    "notion": "Network",
+    "q": "Why are `network: host` and `links:` forbidden?",
+    "a": "The subject requires a dedicated Docker network between the containers; host would remove the isolation, and links is deprecated."
+   }
+  }
+ }
+}

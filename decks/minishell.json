@@ -1,0 +1,82 @@
+{
+ "id": "minishell",
+ "title": "minishell",
+ "category": "project",
+ "circle": 3,
+ "projects": [
+  "minishell"
+ ],
+ "cards": [
+  {
+   "id": "min1",
+   "notion": "Quotes",
+   "q": "Différence entre '...' et \"...\" ?",
+   "a": "Les simples quotes empêchent toute interprétation. Les doubles laissent l'expansion de $ (variables et $?)."
+  },
+  {
+   "id": "min2",
+   "notion": "$?",
+   "q": "Que contient $? ?",
+   "a": "Le code de retour de la dernière commande au premier plan (130 après Ctrl-C, 127 commande introuvable)."
+  },
+  {
+   "id": "min3",
+   "notion": "Builtins",
+   "q": "Pourquoi cd doit être un builtin ?",
+   "a": "Un processus enfant ne peut pas changer le dossier courant de son parent : cd exécuté dans un fork n'aurait aucun effet sur le shell."
+  },
+  {
+   "id": "min4",
+   "notion": "Signaux",
+   "q": "Comportement attendu de Ctrl-C, Ctrl-D et Ctrl-\\ dans le prompt ?",
+   "a": "Ctrl-C : nouveau prompt sur une nouvelle ligne. Ctrl-D : quitte le shell. Ctrl-\\ : ne fait rien."
+  },
+  {
+   "id": "min5",
+   "notion": "Variable globale",
+   "q": "Combien de variables globales sont autorisées, et pour quoi ?",
+   "a": "Une seule, pour stocker le numéro du signal reçu : pas d'accès à d'autres données depuis le handler."
+  },
+  {
+   "id": "min6",
+   "notion": "Heredoc",
+   "q": "Que fait `cat << EOF` ?",
+   "a": "Lit les lignes tapées jusqu'à une ligne égale à EOF, puis les donne en entrée à cat. Le sujet précise qu'il n'a pas à mettre à jour l'historique."
+  }
+ ],
+ "en": {
+  "title": "minishell",
+  "cards": {
+   "min1": {
+    "notion": "Quotes",
+    "q": "Difference between '...' and \"...\"?",
+    "a": "Single quotes prevent any interpretation. Double quotes still allow $ expansion (variables and $?)."
+   },
+   "min2": {
+    "notion": "$?",
+    "q": "What does $? hold?",
+    "a": "The exit code of the last foreground command (130 after Ctrl-C, 127 command not found)."
+   },
+   "min3": {
+    "notion": "Builtins",
+    "q": "Why must cd be a builtin?",
+    "a": "A child process can't change its parent's current directory: cd run in a fork would have no effect on the shell."
+   },
+   "min4": {
+    "notion": "Signals",
+    "q": "Expected behaviour of Ctrl-C, Ctrl-D and Ctrl-\\ at the prompt?",
+    "a": "Ctrl-C: a new prompt on a new line. Ctrl-D: exits the shell. Ctrl-\\: does nothing."
+   },
+   "min5": {
+    "notion": "Global variable",
+    "q": "How many global variables are allowed, and for what?",
+    "a": "One, to store the number of the received signal: no access to other data from the handler."
+   },
+   "min6": {
+    "notion": "Heredoc",
+    "q": "What does `cat << EOF` do?",
+    "a": "Reads the typed lines up to a line equal to EOF, then gives them to cat as input. The subject says it doesn't have to update the history."
+   }
+  }
+ }
+}

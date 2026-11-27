@@ -1,0 +1,71 @@
+{
+ "id": "push_swap",
+ "title": "push_swap",
+ "category": "project",
+ "circle": 2,
+ "projects": [
+  "push_swap"
+ ],
+ "cards": [
+  {
+   "id": "pus1",
+   "notion": "Opérations",
+   "q": "Que font ra et rra ?",
+   "a": "ra : le premier élément de a passe en dernier (rotation vers le haut). rra : le dernier passe en premier (rotation inverse)."
+  },
+  {
+   "id": "pus2",
+   "notion": "Erreurs",
+   "q": "Que doit faire push_swap avec des doublons ou un argument non numérique ?",
+   "a": "Afficher \"Error\" suivi d'un '\\n' sur la sortie d'erreur, et ne rien trier."
+  },
+  {
+   "id": "pus3",
+   "notion": "Objectifs",
+   "q": "Combien d'opérations pour le maximum de points avec 100 et 500 nombres ?",
+   "a": "Moins de 700 opérations pour 100 nombres, moins de 5500 pour 500 nombres."
+  },
+  {
+   "id": "pus4",
+   "notion": "Petits cas",
+   "q": "Combien d'opérations au plus pour trier 3 nombres ?",
+   "a": "2 opérations suffisent toujours (combinaisons de sa, ra, rra)."
+  },
+  {
+   "id": "pus5",
+   "notion": "Indexation",
+   "q": "Pourquoi remplacer les valeurs par leur rang (0 à n-1) avant de trier ?",
+   "a": "Les algorithmes par blocs ou radix travaillent alors sur des entiers compacts et positifs, quelle que soit l'étendue des valeurs d'origine (négatifs compris)."
+  }
+ ],
+ "en": {
+  "title": "push_swap",
+  "cards": {
+   "pus1": {
+    "notion": "Operations",
+    "q": "What do ra and rra do?",
+    "a": "ra: the first element of a goes to the bottom (rotate up). rra: the last one goes to the top (reverse rotate)."
+   },
+   "pus2": {
+    "notion": "Errors",
+    "q": "What must push_swap do with duplicates or a non-numeric argument?",
+    "a": "Print \"Error\" followed by a '\\n' on standard error, and sort nothing."
+   },
+   "pus3": {
+    "notion": "Targets",
+    "q": "How many operations for full marks with 100 and 500 numbers?",
+    "a": "Fewer than 700 operations for 100 numbers, fewer than 5500 for 500 numbers."
+   },
+   "pus4": {
+    "notion": "Small cases",
+    "q": "At most how many operations to sort 3 numbers?",
+    "a": "2 operations are always enough (combinations of sa, ra, rra)."
+   },
+   "pus5": {
+    "notion": "Indexing",
+    "q": "Why replace the values with their rank (0 to n-1) before sorting?",
+    "a": "Chunk or radix algorithms then work on compact, positive integers, whatever the range of the original values (negatives included)."
+   }
+  }
+ }
+}

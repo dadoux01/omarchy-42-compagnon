@@ -1,0 +1,745 @@
+{
+ "id": "rank02",
+ "title": "Rank 02 · entraînement",
+ "duration": 180,
+ "levels": 4,
+ "exercises": [
+  {
+   "name": "first_word",
+   "level": 1,
+   "type": "program",
+   "file": "first_word.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui prend une chaîne en argument et affiche son premier mot, suivi d'un retour à la ligne.\nUn mot est une suite de caractères délimitée par des espaces, des tabulations, ou le début/la fin de la chaîne.\nSi le nombre d'arguments n'est pas 1, le programme affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "hello world"
+     ],
+     "stdout": "hello\n"
+    },
+    {
+     "args": [
+      "   lorem,ipsum  dolor"
+     ],
+     "stdout": "lorem,ipsum\n"
+    },
+    {
+     "args": [
+      "\t\tvide\t"
+     ],
+     "stdout": "vide\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "   "
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that takes a string and prints its first word, followed by a newline.\nA word is a sequence of characters delimited by spaces, tabs, or the start/end of the string.\nIf the number of arguments is not 1, the program only prints a newline."
+  },
+  {
+   "name": "rev_print",
+   "level": 1,
+   "type": "program",
+   "file": "rev_print.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui affiche la chaîne passée en argument à l'envers, suivie d'un retour à la ligne.\nSi le nombre d'arguments n'est pas 1, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "abc"
+     ],
+     "stdout": "cba\n"
+    },
+    {
+     "args": [
+      "Hello, World!"
+     ],
+     "stdout": "!dlroW ,olleH\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "stdout": "a\n"
+    },
+    {
+     "args": [
+      "x",
+      "y"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that prints the string given as argument backwards, followed by a newline.\nIf the number of arguments is not 1, only print a newline."
+  },
+  {
+   "name": "repeat_alpha",
+   "level": 1,
+   "type": "program",
+   "file": "repeat_alpha.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui affiche la chaîne passée en argument en répétant chaque lettre autant de fois que son rang dans l'alphabet (a et A une fois, b et B deux fois…). Les autres caractères sont affichés une fois. Termine par un retour à la ligne.\nSi le nombre d'arguments n'est pas 1, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "abc"
+     ],
+     "stdout": "abbccc\n"
+    },
+    {
+     "args": [
+      "Alex."
+     ],
+     "stdout": "Alllllllllllleeeeexxxxxxxxxxxxxxxxxxxxxxxx.\n"
+    },
+    {
+     "args": [
+      "z!"
+     ],
+     "stdout": "zzzzzzzzzzzzzzzzzzzzzzzzzz!\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that prints the string given as argument, repeating each letter as many times as its rank in the alphabet (a and A once, b and B twice…). Other characters are printed once. End with a newline.\nIf the number of arguments is not 1, only print a newline."
+  },
+  {
+   "name": "rot_13",
+   "level": 1,
+   "type": "program",
+   "file": "rot_13.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui remplace chaque lettre de la chaîne passée en argument par la lettre située 13 rangs plus loin dans l'alphabet (z devient m, Z devient M), en gardant la casse. Les autres caractères ne changent pas. Termine par un retour à la ligne.\nSi le nombre d'arguments n'est pas 1, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "abc"
+     ],
+     "stdout": "nop\n"
+    },
+    {
+     "args": [
+      "Hello, World!"
+     ],
+     "stdout": "Uryyb, Jbeyq!\n"
+    },
+    {
+     "args": [
+      "zZ 42"
+     ],
+     "stdout": "mM 42\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that replaces each letter of the string given as argument with the letter 13 places further in the alphabet (z becomes m, Z becomes M), keeping the case. Other characters don't change. End with a newline.\nIf the number of arguments is not 1, only print a newline."
+  },
+  {
+   "name": "last_word",
+   "level": 2,
+   "type": "program",
+   "file": "last_word.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui affiche le dernier mot de la chaîne passée en argument, suivi d'un retour à la ligne. Les mots sont séparés par des espaces ou des tabulations.\nSi le nombre d'arguments n'est pas 1, ou s'il n'y a aucun mot, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "hello world"
+     ],
+     "stdout": "world\n"
+    },
+    {
+     "args": [
+      "un deux trois   "
+     ],
+     "stdout": "trois\n"
+    },
+    {
+     "args": [
+      "\tseul\t"
+     ],
+     "stdout": "seul\n"
+    },
+    {
+     "args": [
+      "   "
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that prints the last word of the string given as argument, followed by a newline. Words are separated by spaces or tabs.\nIf the number of arguments is not 1, or there is no word, only print a newline."
+  },
+  {
+   "name": "ulstr",
+   "level": 2,
+   "type": "program",
+   "file": "ulstr.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui inverse la casse de chaque lettre de la chaîne passée en argument (minuscule en majuscule et inversement), puis affiche un retour à la ligne.\nSi le nombre d'arguments n'est pas 1, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "Hello World"
+     ],
+     "stdout": "hELLO wORLD\n"
+    },
+    {
+     "args": [
+      "aBc 42 !"
+     ],
+     "stdout": "AbC 42 !\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that swaps the case of each letter of the string given as argument (lowercase to uppercase and the other way round), then prints a newline.\nIf the number of arguments is not 1, only print a newline."
+  },
+  {
+   "name": "ft_strlen",
+   "level": 2,
+   "type": "function",
+   "file": "ft_strlen.c",
+   "allowed": [],
+   "subject": "Écris une fonction qui retourne la longueur d'une chaîne.\nPrototype : int\tft_strlen(char *str);\nFichier à rendre : ft_strlen.c",
+   "tests": [
+    {
+     "args": [
+      "hello"
+     ],
+     "stdout": "5\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "0\n"
+    },
+    {
+     "args": [
+      "a b c"
+     ],
+     "stdout": "5\n"
+    },
+    {
+     "args": [
+      "bonjour",
+      "x",
+      ""
+     ],
+     "stdout": "7\n1\n0\n"
+    }
+   ],
+   "harness": "#include <stdio.h>\nint ft_strlen(char *str);\nint main(int ac, char **av)\n{\n\tfor (int i = 1; i < ac; i++)\n\t\tprintf(\"%d\\n\", ft_strlen(av[i]));\n\treturn (0);\n}\n",
+   "subject_en": "Write a function that returns the length of a string.\nPrototype: int\tft_strlen(char *str);\nFile to turn in: ft_strlen.c"
+  },
+  {
+   "name": "ft_swap",
+   "level": 2,
+   "type": "function",
+   "file": "ft_swap.c",
+   "allowed": [],
+   "subject": "Écris une fonction qui échange les valeurs de deux entiers dont les adresses sont passées en paramètres.\nPrototype : void\tft_swap(int *a, int *b);\nFichier à rendre : ft_swap.c",
+   "tests": [
+    {
+     "args": [
+      "1",
+      "2"
+     ],
+     "stdout": "2 1\n"
+    },
+    {
+     "args": [
+      "-42",
+      "42"
+     ],
+     "stdout": "42 -42\n"
+    },
+    {
+     "args": [
+      "0",
+      "0"
+     ],
+     "stdout": "0 0\n"
+    },
+    {
+     "args": [
+      "2147483647",
+      "-2147483648"
+     ],
+     "stdout": "-2147483648 2147483647\n"
+    }
+   ],
+   "harness": "#include <stdio.h>\n#include <stdlib.h>\nvoid ft_swap(int *a, int *b);\nint main(int ac, char **av)\n{\n\tint a;\n\tint b;\n\n\tif (ac != 3)\n\t\treturn (1);\n\ta = atoi(av[1]);\n\tb = atoi(av[2]);\n\tft_swap(&a, &b);\n\tprintf(\"%d %d\\n\", a, b);\n\treturn (0);\n}\n",
+   "subject_en": "Write a function that swaps the values of two integers whose addresses are given as parameters.\nPrototype: void\tft_swap(int *a, int *b);\nFile to turn in: ft_swap.c"
+  },
+  {
+   "name": "inter",
+   "level": 3,
+   "type": "program",
+   "file": "inter.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui prend deux chaînes et affiche, sans doublon, les caractères présents dans les deux, dans l'ordre où ils apparaissent dans la première. Termine par un retour à la ligne.\nSi le nombre d'arguments n'est pas 2, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "padinton",
+      "paqefwtdjetyiytjneytjoeyjnejeyj"
+     ],
+     "stdout": "padinto\n"
+    },
+    {
+     "args": [
+      "ddf6vewg64f",
+      "gtwthgdwthdwfteewhrtag6h4ffdhsd"
+     ],
+     "stdout": "df6ewg4\n"
+    },
+    {
+     "args": [
+      "abc",
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "",
+      "abc"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that takes two strings and prints, without duplicates, the characters found in both, in the order they appear in the first one. End with a newline.\nIf the number of arguments is not 2, only print a newline."
+  },
+  {
+   "name": "union",
+   "level": 3,
+   "type": "program",
+   "file": "union.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui prend deux chaînes et affiche, sans doublon, les caractères qui apparaissent dans l'une ou l'autre, dans l'ordre d'apparition (la première chaîne, puis la seconde). Termine par un retour à la ligne.\nSi le nombre d'arguments n'est pas 2, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "zpadinton",
+      "paqefwtdjetyiytjneytjoeyjnejeyj"
+     ],
+     "stdout": "zpadintoqefwjy\n"
+    },
+    {
+     "args": [
+      "ddf6vewg64f",
+      "gtwthgdwthdwfteewhrtag6h4ffdhsd"
+     ],
+     "stdout": "df6vewg4thras\n"
+    },
+    {
+     "args": [
+      "",
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "abc",
+      ""
+     ],
+     "stdout": "abc\n"
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that takes two strings and prints, without duplicates, the characters that appear in either of them, in order of appearance (the first string, then the second). End with a newline.\nIf the number of arguments is not 2, only print a newline."
+  },
+  {
+   "name": "wdmatch",
+   "level": 3,
+   "type": "program",
+   "file": "wdmatch.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui prend deux chaînes et vérifie si l'on peut écrire la première avec des caractères de la seconde, pris dans l'ordre (sans en sauter l'ordre, mais en pouvant en sauter). Si oui, affiche la première chaîne. Termine dans tous les cas par un retour à la ligne.\nSi le nombre d'arguments n'est pas 2, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "faya",
+      "fgvvfdxcacpolhyghbreda"
+     ],
+     "stdout": "faya\n"
+    },
+    {
+     "args": [
+      "faya",
+      "fgvvfdxcacpolhyghbred"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "quarante deux",
+      "qfqfsudf arzgsayns tsregfdgs sjytdekuoixq "
+     ],
+     "stdout": "quarante deux\n"
+    },
+    {
+     "args": [
+      "error",
+      "rrerrrfiiljdfxjyuifrrvcoojh"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "",
+      "abc"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that takes two strings and checks whether the first one can be written with characters of the second, taken in order (characters may be skipped, but not reordered). If so, print the first string. In every case, end with a newline.\nIf the number of arguments is not 2, only print a newline."
+  },
+  {
+   "name": "ft_atoi",
+   "level": 3,
+   "type": "function",
+   "file": "ft_atoi.c",
+   "allowed": [],
+   "subject": "Écris une fonction qui convertit le début d'une chaîne en int, comme atoi : espaces (au sens de isspace) ignorés au début, puis un signe + ou - facultatif, puis des chiffres. La conversion s'arrête au premier caractère qui n'est pas un chiffre.\nPrototype : int\tft_atoi(const char *str);\nFichier à rendre : ft_atoi.c",
+   "tests": [
+    {
+     "args": [
+      "42"
+     ],
+     "stdout": "42\n"
+    },
+    {
+     "args": [
+      "   -42abc"
+     ],
+     "stdout": "-42\n"
+    },
+    {
+     "args": [
+      "+17"
+     ],
+     "stdout": "17\n"
+    },
+    {
+     "args": [
+      "--3"
+     ],
+     "stdout": "0\n"
+    },
+    {
+     "args": [
+      "\t\n 12 34"
+     ],
+     "stdout": "12\n"
+    },
+    {
+     "args": [
+      "abc"
+     ],
+     "stdout": "0\n"
+    },
+    {
+     "args": [
+      "-2147483648"
+     ],
+     "stdout": "-2147483648\n"
+    },
+    {
+     "args": [
+      "2147483647"
+     ],
+     "stdout": "2147483647\n"
+    }
+   ],
+   "harness": "#include <stdio.h>\nint ft_atoi(const char *str);\nint main(int ac, char **av)\n{\n\tfor (int i = 1; i < ac; i++)\n\t\tprintf(\"%d\\n\", ft_atoi(av[i]));\n\treturn (0);\n}\n",
+   "subject_en": "Write a function that converts the beginning of a string to an int, like atoi: leading whitespace (as defined by isspace) is skipped, then an optional + or - sign, then digits. The conversion stops at the first character that isn't a digit.\nPrototype: int\tft_atoi(const char *str);\nFile to turn in: ft_atoi.c"
+  },
+  {
+   "name": "epur_str",
+   "level": 4,
+   "type": "program",
+   "file": "epur_str.c",
+   "allowed": [
+    "write"
+   ],
+   "subject": "Écris un programme qui affiche la chaîne passée en argument avec exactement un espace entre chaque mot, sans espace ni tabulation au début ou à la fin. Termine par un retour à la ligne.\nSi le nombre d'arguments n'est pas 1, ou s'il n'y a aucun mot, affiche seulement un retour à la ligne.",
+   "tests": [
+    {
+     "args": [
+      "  bonjour   le\tmonde  "
+     ],
+     "stdout": "bonjour le monde\n"
+    },
+    {
+     "args": [
+      "un"
+     ],
+     "stdout": "un\n"
+    },
+    {
+     "args": [
+      "\t\t"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [
+      "a  b   c"
+     ],
+     "stdout": "a b c\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "stdout": "\n"
+    },
+    {
+     "args": [],
+     "stdout": "\n"
+    }
+   ],
+   "subject_en": "Write a program that prints the string given as argument with exactly one space between words, and no space or tab at the beginning or the end. End with a newline.\nIf the number of arguments is not 1, or there is no word, only print a newline."
+  },
+  {
+   "name": "ft_itoa",
+   "level": 4,
+   "type": "function",
+   "file": "ft_itoa.c",
+   "allowed": [
+    "malloc"
+   ],
+   "subject": "Écris une fonction qui convertit un int en chaîne de caractères allouée avec malloc, et la retourne. Elle doit gérer toutes les valeurs d'un int.\nPrototype : char\t*ft_itoa(int nbr);\nFichier à rendre : ft_itoa.c",
+   "tests": [
+    {
+     "args": [
+      "0"
+     ],
+     "stdout": "0\n"
+    },
+    {
+     "args": [
+      "42"
+     ],
+     "stdout": "42\n"
+    },
+    {
+     "args": [
+      "-42"
+     ],
+     "stdout": "-42\n"
+    },
+    {
+     "args": [
+      "2147483647",
+      "-2147483648"
+     ],
+     "stdout": "2147483647\n-2147483648\n"
+    },
+    {
+     "args": [
+      "100",
+      "-7"
+     ],
+     "stdout": "100\n-7\n"
+    }
+   ],
+   "harness": "#include <stdio.h>\n#include <stdlib.h>\nchar *ft_itoa(int nbr);\nint main(int ac, char **av)\n{\n\tchar *s;\n\n\tfor (int i = 1; i < ac; i++)\n\t{\n\t\ts = ft_itoa(atoi(av[i]));\n\t\tprintf(\"%s\\n\", s ? s : \"(null)\");\n\t\tfree(s);\n\t}\n\treturn (0);\n}\n",
+   "subject_en": "Write a function that converts an int to a string allocated with malloc, and returns it. It must handle every value of an int.\nPrototype: char\t*ft_itoa(int nbr);\nFile to turn in: ft_itoa.c"
+  },
+  {
+   "name": "ft_split",
+   "level": 4,
+   "type": "function",
+   "file": "ft_split.c",
+   "allowed": [
+    "malloc"
+   ],
+   "subject": "Écris une fonction qui découpe une chaîne en mots séparés par des espaces, des tabulations ou des retours à la ligne. Elle retourne un tableau de chaînes allouées, terminé par NULL.\nPrototype : char\t**ft_split(char *str);\nFichier à rendre : ft_split.c",
+   "tests": [
+    {
+     "args": [
+      "bonjour le monde"
+     ],
+     "stdout": "bonjour\nle\nmonde\n--\n"
+    },
+    {
+     "args": [
+      "   espaces   partout  "
+     ],
+     "stdout": "espaces\npartout\n--\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "stdout": "--\n"
+    },
+    {
+     "args": [
+      "un"
+     ],
+     "stdout": "un\n--\n"
+    },
+    {
+     "args": [
+      "a\tb\nc"
+     ],
+     "stdout": "a\nb\nc\n--\n"
+    }
+   ],
+   "harness": "#include <stdio.h>\n#include <stdlib.h>\nchar **ft_split(char *str);\nint main(int ac, char **av)\n{\n\tchar **w;\n\n\tif (ac != 2)\n\t\treturn (1);\n\tw = ft_split(av[1]);\n\tfor (int i = 0; w && w[i]; i++)\n\t{\n\t\tprintf(\"%s\\n\", w[i]);\n\t\tfree(w[i]);\n\t}\n\tprintf(\"--\\n\");\n\tfree(w);\n\treturn (0);\n}\n",
+   "subject_en": "Write a function that splits a string into words separated by spaces, tabs or newlines. It returns an array of allocated strings, terminated by NULL.\nPrototype: char\t**ft_split(char *str);\nFile to turn in: ft_split.c"
+  }
+ ],
+ "title_en": "Rank 02 · practice"
+}

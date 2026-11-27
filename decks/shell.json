@@ -1,0 +1,84 @@
+{
+ "id": "shell",
+ "title": "Shell et terminal",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "minishell",
+  "pipex",
+  "born2beroot"
+ ],
+ "cards": [
+  {
+   "id": "she1",
+   "notion": "Redirections",
+   "q": "Que fait `cmd > out 2>&1` ?",
+   "a": "Redirige la sortie standard vers out, puis la sortie d'erreur vers le même endroit que la sortie standard. L'ordre compte : `2>&1 > out` ne redirige pas les erreurs dans le fichier."
+  },
+  {
+   "id": "she2",
+   "notion": "Codes de retour",
+   "q": "Que vaut $? après une commande réussie, et que fait `&&` ?",
+   "a": "0 en cas de succès. `a && b` n'exécute b que si a a réussi ; `a || b` seulement si a a échoué."
+  },
+  {
+   "id": "she3",
+   "notion": "Permissions",
+   "q": "Que signifie chmod 754 ?",
+   "a": "Propriétaire : rwx (7), groupe : r-x (5), autres : r-- (4)."
+  },
+  {
+   "id": "she4",
+   "notion": "Variables",
+   "q": "Différence entre une variable shell et une variable d'environnement ?",
+   "a": "Une variable d'environnement (export) est transmise aux processus enfants ; une variable shell simple ne l'est pas."
+  },
+  {
+   "id": "she5",
+   "notion": "Recherche",
+   "q": "Comment trouver tous les .c qui contiennent malloc ?",
+   "a": "grep -rl malloc --include='*.c' . (ou find . -name '*.c' -exec grep -l malloc {} +)."
+  },
+  {
+   "id": "she6",
+   "notion": "Processus",
+   "q": "Comment voir les fd ouverts par un processus ?",
+   "a": "ls -l /proc/<pid>/fd, ou lsof -p <pid>."
+  }
+ ],
+ "en": {
+  "title": "Shell and terminal",
+  "cards": {
+   "she1": {
+    "notion": "Redirections",
+    "q": "What does `cmd > out 2>&1` do?",
+    "a": "Sends standard output to out, then standard error to the same place as standard output. Order matters: `2>&1 > out` doesn't send errors to the file."
+   },
+   "she2": {
+    "notion": "Exit codes",
+    "q": "What is $? after a successful command, and what does `&&` do?",
+    "a": "0 on success. `a && b` only runs b if a succeeded; `a || b` only if a failed."
+   },
+   "she3": {
+    "notion": "Permissions",
+    "q": "What does chmod 754 mean?",
+    "a": "Owner: rwx (7), group: r-x (5), others: r-- (4)."
+   },
+   "she4": {
+    "notion": "Variables",
+    "q": "Difference between a shell variable and an environment variable?",
+    "a": "An environment variable (export) is passed to child processes; a plain shell variable is not."
+   },
+   "she5": {
+    "notion": "Search",
+    "q": "How do you find every .c file that contains malloc?",
+    "a": "grep -rl malloc --include='*.c' . (or find . -name '*.c' -exec grep -l malloc {} +)."
+   },
+   "she6": {
+    "notion": "Processes",
+    "q": "How do you see the file descriptors a process has open?",
+    "a": "ls -l /proc/<pid>/fd, or lsof -p <pid>."
+   }
+  }
+ }
+}

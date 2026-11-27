@@ -1,0 +1,71 @@
+{
+ "id": "libft",
+ "title": "Libft",
+ "category": "project",
+ "circle": 0,
+ "projects": [
+  "libft"
+ ],
+ "cards": [
+  {
+   "id": "lib1",
+   "notion": "Bibliothèque statique",
+   "q": "Comment crée-t-on libft.a et à quoi sert ranlib ?",
+   "a": "`ar rcs libft.a *.o` regroupe les .o dans une archive (le `s` crée l'index, comme `ranlib`). L'éditeur de liens n'y prend que les .o dont il a besoin."
+  },
+  {
+   "id": "lib2",
+   "notion": "memmove",
+   "q": "Différence entre ft_memcpy et ft_memmove ?",
+   "a": "memmove gère le chevauchement des zones : si dst est après src dans la même zone, il copie de la fin vers le début. memcpy ne le garantit pas."
+  },
+  {
+   "id": "lib3",
+   "notion": "strlcpy",
+   "q": "Que retourne ft_strlcpy, et pourquoi ?",
+   "a": "La longueur de src, quelle que soit la taille copiée. Si le retour est ≥ dstsize, la chaîne a été tronquée : l'appelant peut le détecter."
+  },
+  {
+   "id": "lib4",
+   "notion": "Listes chaînées",
+   "q": "Que fait ft_lstclear(&lst, del) et pourquoi reçoit-il un `t_list **` ?",
+   "a": "Il libère chaque maillon (son contenu avec del, puis le maillon) et met le pointeur de tête à NULL : d'où l'adresse du pointeur, pour le modifier chez l'appelant."
+  },
+  {
+   "id": "lib5",
+   "notion": "atoi",
+   "q": "Que doit renvoyer ft_atoi(\"  -+42\") pour se comporter comme atoi ?",
+   "a": "0 : après les espaces, un seul signe est accepté. \"-+42\" n'est pas un nombre valide, la conversion s'arrête tout de suite."
+  }
+ ],
+ "en": {
+  "title": "Libft",
+  "cards": {
+   "lib1": {
+    "notion": "Static library",
+    "q": "How do you create libft.a, and what is ranlib for?",
+    "a": "`ar rcs libft.a *.o` bundles the .o files into an archive (the `s` builds the index, like `ranlib`). The linker only takes the .o files it needs from it."
+   },
+   "lib2": {
+    "notion": "memmove",
+    "q": "Difference between ft_memcpy and ft_memmove?",
+    "a": "memmove handles overlapping areas: if dst is after src in the same area, it copies from the end backwards. memcpy doesn't guarantee that."
+   },
+   "lib3": {
+    "notion": "strlcpy",
+    "q": "What does ft_strlcpy return, and why?",
+    "a": "The length of src, whatever was copied. If the return is ≥ dstsize, the string was truncated: the caller can detect it."
+   },
+   "lib4": {
+    "notion": "Linked lists",
+    "q": "What does ft_lstclear(&lst, del) do, and why does it take a `t_list **`?",
+    "a": "It frees each node (its content with del, then the node) and sets the head pointer to NULL: hence the pointer's address, to change it in the caller."
+   },
+   "lib5": {
+    "notion": "atoi",
+    "q": "What should ft_atoi(\"  -+42\") return to behave like atoi?",
+    "a": "0: after the spaces, only one sign is accepted. \"-+42\" isn't a valid number, so the conversion stops right away."
+   }
+  }
+ }
+}

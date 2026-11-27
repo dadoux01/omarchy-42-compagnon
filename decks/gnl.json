@@ -1,0 +1,71 @@
+{
+ "id": "gnl",
+ "title": "get_next_line",
+ "category": "project",
+ "circle": 1,
+ "projects": [
+  "get_next_line"
+ ],
+ "cards": [
+  {
+   "id": "gnl1",
+   "notion": "Variable statique",
+   "q": "Que garde la variable static entre deux appels ?",
+   "a": "Le reste lu après le '\\n' (les octets déjà lus mais pas encore renvoyés), pour le prochain appel."
+  },
+  {
+   "id": "gnl2",
+   "notion": "BUFFER_SIZE",
+   "q": "Avec quelles valeurs de BUFFER_SIZE faut-il tester ?",
+   "a": "1, une valeur moyenne, et une très grande (10 000 000) : la fonction doit marcher quelle que soit la valeur passée par -D BUFFER_SIZE=n."
+  },
+  {
+   "id": "gnl3",
+   "notion": "Fin de fichier",
+   "q": "Que retourne get_next_line pour la dernière ligne sans '\\n' final, puis à l'appel suivant ?",
+   "a": "La dernière ligne sans '\\n', puis NULL."
+  },
+  {
+   "id": "gnl4",
+   "notion": "Bonus",
+   "q": "Comment gérer plusieurs fd en même temps (bonus) ?",
+   "a": "Un reste par fd : par exemple un tableau static indexé par le fd (taille OPEN_MAX ou une limite fixe), en vérifiant que fd est dans les bornes."
+  },
+  {
+   "id": "gnl5",
+   "notion": "Erreurs",
+   "q": "Que faire si read renvoie -1 ?",
+   "a": "Libérer le reste stocké pour ce fd et retourner NULL, sans fuite."
+  }
+ ],
+ "en": {
+  "title": "get_next_line",
+  "cards": {
+   "gnl1": {
+    "notion": "Static variable",
+    "q": "What does the static variable keep between two calls?",
+    "a": "The leftover read after the '\\n' (bytes already read but not returned yet), for the next call."
+   },
+   "gnl2": {
+    "notion": "BUFFER_SIZE",
+    "q": "Which BUFFER_SIZE values should you test?",
+    "a": "1, a medium value and a very large one (10 000 000): the function must work whatever value -D BUFFER_SIZE=n gives."
+   },
+   "gnl3": {
+    "notion": "End of file",
+    "q": "What does get_next_line return for a last line without a final '\\n', then on the next call?",
+    "a": "The last line without '\\n', then NULL."
+   },
+   "gnl4": {
+    "notion": "Bonus",
+    "q": "How do you handle several fds at once (bonus)?",
+    "a": "One leftover per fd: for example a static array indexed by fd (size OPEN_MAX or a fixed limit), checking that fd is in range."
+   },
+   "gnl5": {
+    "notion": "Errors",
+    "q": "What to do if read returns -1?",
+    "a": "Free the leftover stored for that fd and return NULL, with no leak."
+   }
+  }
+ }
+}

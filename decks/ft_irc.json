@@ -1,0 +1,71 @@
+{
+ "id": "ft_irc",
+ "title": "ft_irc",
+ "category": "project",
+ "circle": 5,
+ "projects": [
+  "ft_irc"
+ ],
+ "cards": [
+  {
+   "id": "ft_1",
+   "notion": "Non bloquant",
+   "q": "Comment rendre les sockets non bloquants comme l'exige le sujet ?",
+   "a": "fcntl(fd, F_SETFL, O_NONBLOCK), et un seul poll() pour toutes les I/O."
+  },
+  {
+   "id": "ft_2",
+   "notion": "Messages",
+   "q": "Comment se termine un message IRC ?",
+   "a": "Par \\r\\n. Un message peut arriver en plusieurs morceaux : on accumule par client jusqu'au \\r\\n."
+  },
+  {
+   "id": "ft_3",
+   "notion": "Enregistrement",
+   "q": "Quelles commandes pour enregistrer un client ?",
+   "a": "PASS (mot de passe du serveur), NICK, puis USER."
+  },
+  {
+   "id": "ft_4",
+   "notion": "Opérateurs",
+   "q": "Quelles commandes d'opérateur de canal demande le sujet ?",
+   "a": "KICK, INVITE, TOPIC et MODE avec les modes i, t, k, o, l."
+  },
+  {
+   "id": "ft_5",
+   "notion": "Test",
+   "q": "Comment tester des données partielles ?",
+   "a": "Avec nc : taper une partie de commande puis Ctrl-D pour l'envoyer sans fin de ligne, plusieurs fois ; le serveur doit reconstituer la commande."
+  }
+ ],
+ "en": {
+  "title": "ft_irc",
+  "cards": {
+   "ft_1": {
+    "notion": "Non-blocking",
+    "q": "How do you make sockets non-blocking as the subject requires?",
+    "a": "fcntl(fd, F_SETFL, O_NONBLOCK), and a single poll() for all I/O."
+   },
+   "ft_2": {
+    "notion": "Messages",
+    "q": "How does an IRC message end?",
+    "a": "With \\r\\n. A message can arrive in several pieces: buffer per client until the \\r\\n."
+   },
+   "ft_3": {
+    "notion": "Registration",
+    "q": "Which commands register a client?",
+    "a": "PASS (the server password), NICK, then USER."
+   },
+   "ft_4": {
+    "notion": "Operators",
+    "q": "Which channel operator commands does the subject ask for?",
+    "a": "KICK, INVITE, TOPIC and MODE with modes i, t, k, o, l."
+   },
+   "ft_5": {
+    "notion": "Testing",
+    "q": "How do you test partial data?",
+    "a": "With nc: type part of a command then Ctrl-D to send it without a newline, several times; the server must rebuild the command."
+   }
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "compil",
+ "title": "Compilation et édition de liens",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "libft",
+  "ft_printf",
+  "so_long",
+  "cub3d",
+  "minishell"
+ ],
+ "cards": [
+  {
+   "id": "com1",
+   "notion": "Étapes",
+   "q": "Quelles sont les étapes de la compilation d'un .c ?",
+   "a": "Préprocesseur (#include, #define), compilation en assembleur, assemblage en .o, puis édition de liens qui produit l'exécutable."
+  },
+  {
+   "id": "com2",
+   "notion": "Erreurs",
+   "q": "Que signifie `undefined reference to 'ft_strlen'` ?",
+   "a": "Erreur de l'éditeur de liens : la fonction est déclarée mais aucun .o ni bibliothèque liée ne la définit (fichier oublié dans le Makefile, -lft manquant)."
+  },
+  {
+   "id": "com3",
+   "notion": "Header guards",
+   "q": "À quoi servent `#ifndef FT_H / #define FT_H / #endif` ?",
+   "a": "À éviter qu'un header inclus plusieurs fois redéfinisse ses types : redéfinition de structure, erreur de compilation."
+  },
+  {
+   "id": "com4",
+   "notion": "Options",
+   "q": "Que font -I, -L et -l ?",
+   "a": "-I ajoute un dossier où chercher les headers, -L un dossier où chercher les bibliothèques, -lft lie libft.a (ou .so)."
+  },
+  {
+   "id": "com5",
+   "notion": "static",
+   "q": "Que fait `static` devant une fonction ?",
+   "a": "La fonction n'est visible que dans son fichier .c (liaison interne) : pas de conflit de nom avec un autre fichier."
+  },
+  {
+   "id": "com6",
+   "notion": "Makefile",
+   "q": "Que sont $@ et $< dans une règle de Makefile ?",
+   "a": "$@ est la cible, $< la première dépendance. Exemple : `%.o: %.c` puis `$(CC) $(CFLAGS) -c $< -o $@`."
+  }
+ ],
+ "en": {
+  "title": "Compiling and linking",
+  "cards": {
+   "com1": {
+    "notion": "Stages",
+    "q": "What are the stages of compiling a .c file?",
+    "a": "Preprocessor (#include, #define), compilation to assembly, assembly into a .o, then linking, which produces the executable."
+   },
+   "com2": {
+    "notion": "Errors",
+    "q": "What does `undefined reference to 'ft_strlen'` mean?",
+    "a": "A linker error: the function is declared but no linked .o or library defines it (file missing from the Makefile, -lft missing)."
+   },
+   "com3": {
+    "notion": "Header guards",
+    "q": "What are `#ifndef FT_H / #define FT_H / #endif` for?",
+    "a": "They stop a header included several times from redefining its types: a redefined struct is a compile error."
+   },
+   "com4": {
+    "notion": "Options",
+    "q": "What do -I, -L and -l do?",
+    "a": "-I adds a folder to search for headers, -L a folder to search for libraries, -lft links libft.a (or .so)."
+   },
+   "com5": {
+    "notion": "static",
+    "q": "What does `static` in front of a function do?",
+    "a": "The function is only visible in its own .c file (internal linkage): no name clash with another file."
+   },
+   "com6": {
+    "notion": "Makefile",
+    "q": "What are $@ and $< in a Makefile rule?",
+    "a": "$@ is the target, $< the first prerequisite. Example: `%.o: %.c` then `$(CC) $(CFLAGS) -c $< -o $@`."
+   }
+  }
+ }
+}

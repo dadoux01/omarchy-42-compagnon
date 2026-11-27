@@ -1,0 +1,82 @@
+{
+ "id": "websec",
+ "title": "Sécurité · bases du web",
+ "category": "fundamentals",
+ "circle": 0,
+ "projects": [
+  "ft_transcendence"
+ ],
+ "cards": [
+  {
+   "id": "web1",
+   "notion": "Hachage",
+   "q": "Pourquoi hacher un mot de passe plutôt que le chiffrer ?",
+   "a": "Un hachage ne se déchiffre pas : même en cas de fuite de la base, on ne retrouve pas les mots de passe. On utilise un algorithme lent et salé (bcrypt, argon2)."
+  },
+  {
+   "id": "web2",
+   "notion": "Sel",
+   "q": "À quoi sert le sel ?",
+   "a": "Une valeur aléatoire propre à chaque utilisateur, ajoutée avant hachage : deux mots de passe identiques donnent des hachages différents, et les tables précalculées ne servent plus."
+  },
+  {
+   "id": "web3",
+   "notion": "CSRF",
+   "q": "Qu'est-ce qu'une attaque CSRF ?",
+   "a": "Un site tiers fait envoyer par le navigateur de la victime une requête authentifiée (cookies) vers ton site. Parade : jeton anti-CSRF, cookies SameSite."
+  },
+  {
+   "id": "web4",
+   "notion": "JWT",
+   "q": "Où ne faut-il pas stocker un JWT, et pourquoi ?",
+   "a": "En localStorage, il est lisible par tout script injecté (XSS). Un cookie HttpOnly, Secure et SameSite le protège mieux."
+  },
+  {
+   "id": "web5",
+   "notion": "2FA",
+   "q": "Comment fonctionne un code TOTP (Google Authenticator) ?",
+   "a": "Serveur et application partagent un secret ; le code est calculé à partir de ce secret et de l'heure, par fenêtres de 30 secondes."
+  },
+  {
+   "id": "web6",
+   "notion": "Secrets",
+   "q": "Où ranger clés d'API et mots de passe d'un projet ?",
+   "a": "Dans des variables d'environnement (.env non commité) ou un gestionnaire de secrets, jamais dans le code ni dans l'historique Git."
+  }
+ ],
+ "en": {
+  "title": "Security · web basics",
+  "cards": {
+   "web1": {
+    "notion": "Hashing",
+    "q": "Why hash a password rather than encrypt it?",
+    "a": "A hash can't be decrypted: even if the database leaks, the passwords can't be recovered. Use a slow, salted algorithm (bcrypt, argon2)."
+   },
+   "web2": {
+    "notion": "Salt",
+    "q": "What is a salt for?",
+    "a": "A random value per user, added before hashing: two identical passwords give different hashes, and precomputed tables become useless."
+   },
+   "web3": {
+    "notion": "CSRF",
+    "q": "What is a CSRF attack?",
+    "a": "A third-party site makes the victim's browser send an authenticated request (cookies) to your site. Defence: anti-CSRF token, SameSite cookies."
+   },
+   "web4": {
+    "notion": "JWT",
+    "q": "Where should you not store a JWT, and why?",
+    "a": "In localStorage, any injected script can read it (XSS). An HttpOnly, Secure, SameSite cookie protects it better."
+   },
+   "web5": {
+    "notion": "2FA",
+    "q": "How does a TOTP code (Google Authenticator) work?",
+    "a": "Server and app share a secret; the code is computed from that secret and the time, in 30-second windows."
+   },
+   "web6": {
+    "notion": "Secrets",
+    "q": "Where should a project's API keys and passwords go?",
+    "a": "In environment variables (an uncommitted .env) or a secret manager, never in the code or the Git history."
+   }
+  }
+ }
+}

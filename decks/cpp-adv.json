@@ -1,0 +1,86 @@
+{
+ "id": "cpp-adv",
+ "title": "C++ · modules 05 à 09",
+ "category": "project",
+ "circle": 5,
+ "projects": [
+  "cpp-module-05",
+  "cpp-module-06",
+  "cpp-module-07",
+  "cpp-module-08",
+  "cpp-module-09"
+ ],
+ "cards": [
+  {
+   "id": "cpp1",
+   "notion": "Exceptions",
+   "q": "Comment définir une exception propre au module 05 ?",
+   "a": "Une classe qui hérite de std::exception et redéfinit `virtual const char* what() const throw();`."
+  },
+  {
+   "id": "cpp2",
+   "notion": "Casts",
+   "q": "Quand utiliser dynamic_cast ?",
+   "a": "Pour convertir vers une classe dérivée dans une hiérarchie polymorphe, avec vérification à l'exécution : NULL (pointeur) ou std::bad_cast (référence) si le type ne correspond pas."
+  },
+  {
+   "id": "cpp3",
+   "notion": "Templates",
+   "q": "Pourquoi le code d'un template est-il dans le .hpp (ou un .tpp inclus) ?",
+   "a": "Le compilateur génère le code pour chaque type à l'instanciation : il doit voir la définition complète là où le template est utilisé."
+  },
+  {
+   "id": "cpp4",
+   "notion": "Conteneurs",
+   "q": "vector ou list : lequel pour des insertions fréquentes au milieu ?",
+   "a": "list : insertion en O(1) avec un itérateur. vector : O(n), car il décale les éléments, mais il est contigu et rapide en accès direct."
+  },
+  {
+   "id": "cpp5",
+   "notion": "Itérateurs",
+   "q": "Qu'est-ce qui invalide un itérateur de std::vector ?",
+   "a": "Une réallocation (push_back au-delà de la capacité), ou une insertion/suppression avant sa position."
+  },
+  {
+   "id": "cpp6",
+   "notion": "Module 09",
+   "q": "Quelle contrainte sur les conteneurs dans le module 09 ?",
+   "a": "Chaque exercice utilise au moins un conteneur, et un conteneur déjà utilisé ne peut plus servir dans les exercices suivants du module."
+  }
+ ],
+ "en": {
+  "title": "C++ · modules 05 to 09",
+  "cards": {
+   "cpp1": {
+    "notion": "Exceptions",
+    "q": "How do you define your own exception in module 05?",
+    "a": "A class inheriting from std::exception that overrides `virtual const char* what() const throw();`."
+   },
+   "cpp2": {
+    "notion": "Casts",
+    "q": "When should you use dynamic_cast?",
+    "a": "To convert to a derived class in a polymorphic hierarchy, checked at run time: NULL (pointer) or std::bad_cast (reference) if the type doesn't match."
+   },
+   "cpp3": {
+    "notion": "Templates",
+    "q": "Why is a template's code in the .hpp (or an included .tpp)?",
+    "a": "The compiler generates the code for each type when the template is instantiated: it must see the full definition where the template is used."
+   },
+   "cpp4": {
+    "notion": "Containers",
+    "q": "vector or list: which one for frequent insertions in the middle?",
+    "a": "list: O(1) insertion with an iterator. vector: O(n), since it shifts the elements, but it's contiguous and fast for direct access."
+   },
+   "cpp5": {
+    "notion": "Iterators",
+    "q": "What invalidates a std::vector iterator?",
+    "a": "A reallocation (push_back beyond capacity), or an insertion/erasure before its position."
+   },
+   "cpp6": {
+    "notion": "Module 09",
+    "q": "What constraint applies to containers in module 09?",
+    "a": "Each exercise uses at least one container, and a container already used can't be used again in the module's later exercises."
+   }
+  }
+ }
+}
