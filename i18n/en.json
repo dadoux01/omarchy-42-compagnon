@@ -412,5 +412,6 @@
  "exam.error.generic": "Could not do that.",
  "exam.error.time_over": "Time is up: the exam is over.",
  "exam.error.no_compiler": "No C compiler (cc) found.",
- "exam.error.no_exam": "No exam in progress."
+ "exam.error.no_exam": "No exam in progress.",
+ "check.code.valgrind_broken": "Valgrind can't start: glibc's debug symbols are missing (glibc-debug, Arch's core-debug repository)."
 }

@@ -80,7 +80,7 @@ class ProjectTest(unittest.TestCase):
         self.assertEqual(sorted(os.listdir(d)), before)          # no .o, no binary
         self.assertTrue(os.path.isfile(os.path.join(build, "demo")))
 
-    @unittest.skipUnless(shutil.which("valgrind"), "needs valgrind")
+    @unittest.skipUnless(p.valgrind_works() if hasattr(p, "valgrind_works") else False, "valgrind can't run here")
     def test_leaks(self):
         leak = GOOD_MAKE
         d = self.make_project(leak, "write\nprintf\nmalloc\n")
@@ -89,6 +89,13 @@ class ProjectTest(unittest.TestCase):
         r = self.by_key(p.check_project(d, "demo", run_args=[]))
         self.assertEqual(r["valgrind"]["status"], "fail")
         self.assertIn("leaks:42", r["valgrind"]["summary"])
+
+    def test_broken_valgrind_is_not_a_pass(self):
+        d = self.make_project(GOOD_MAKE, "write\nprintf\n")
+        if p.valgrind_works():
+            self.skipTest("valgrind works here")
+        r = self.by_key(p.check_project(d, "demo", run_args=[]))
+        self.assertNotEqual(r["valgrind"]["status"], "ok")
 
     def test_unknown_project_lists_functions(self):
         r = self.by_key(p.check_project(self.make_project(GOOD_MAKE), "demo"))

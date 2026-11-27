@@ -413,5 +413,6 @@
  "exam.error.generic": "Action impossible.",
  "exam.error.time_over": "Temps écoulé : l'exam est terminé.",
  "exam.error.no_compiler": "Aucun compilateur C (cc) trouvé.",
- "exam.error.no_exam": "Pas d'exam en cours."
+ "exam.error.no_exam": "Pas d'exam en cours.",
+ "check.code.valgrind_broken": "Valgrind ne peut pas démarrer : il manque les symboles de débogage de glibc (glibc-debug, dépôt core-debug d'Arch)."
 }

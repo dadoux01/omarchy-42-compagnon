@@ -280,6 +280,15 @@ def copy_project(d, build_dir):
     return build_dir
 
 
+def valgrind_works():
+    """True when valgrind can actually run a program on this machine."""
+    tool = shutil.which("valgrind")
+    if not tool:
+        return False
+    code, out = run([tool, "--error-exitcode=42", "true"], "/", 60)
+    return code == 0 and "Cannot continue" not in out
+
+
 def check_leaks(build_dir, name, args):
     """valgrind on the built program with the student's arguments."""
     tool = shutil.which("valgrind")
@@ -293,6 +302,10 @@ def check_leaks(build_dir, name, args):
     code, out = run(argv, build_dir, 40)
     if code is None:
         return result("valgrind", "warn", "timeout", out)
+    # Arch: without debug symbols for ld.so, valgrind stops before running
+    # anything. Saying "no leaks" then would be a lie.
+    if "Cannot continue" in out or "ld.so" in out and "valgrind:" in out and "ERROR SUMMARY" not in out:
+        return result("valgrind", "missing", "valgrind_broken", out[-1500:])
     lost = re.search(r"definitely lost: ([\d,]+) bytes", out)
     errors = re.search(r"ERROR SUMMARY: ([\d,]+) errors", out)
     lost_b = int(lost.group(1).replace(",", "")) if lost else 0
