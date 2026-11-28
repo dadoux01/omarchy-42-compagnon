@@ -356,7 +356,7 @@
  "welcome.examOtherHint": "Indique le jour et les heures de ton campus dans Réglages > Inscriptions aux exams.",
  "welcome.careTitle": "Prendre soin de toi",
  "welcome.careText": "42 est exigeant. Ces options sont là pour t'aider, pas pour te surveiller.",
- "welcome.recapHint": "Chaque matin vers %1 h : ta journée 42 en quelques lignes.",
+ "welcome.recapHint": "Chaque jour à %1 h, ou à l'allumage du PC s'il est plus tard : ta journée 42 en quelques lignes.",
  "welcome.intraTitle": "Ton compte 42",
  "welcome.intraText": "Facultatif : connecter l'intra (en lecture seule) ajoute ton projet, tes corrections et tes événements. Tu peux le faire plus tard dans l'onglet Agenda.",
  "welcome.intraConnect": "Connecter maintenant",

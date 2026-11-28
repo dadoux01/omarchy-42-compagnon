@@ -38,17 +38,19 @@ Un compagnon d'études pour les étudiants de [42](https://42.fr) sous [Omarchy]
 - Ajout à Google Agenda, ou export `.ics` (Apple Calendar, Outlook…).
 
 **Notifications** (celles d'Omarchy)
-- Rappels avant corrections et événements, nouveautés sur l'intra, inscriptions aux exams (jour et heure de ton campus), alertes d'échéance à 14, 7, 3 et 1 jour(s), et un court récap le matin.
+- Rappels avant corrections et événements, nouveautés sur l'intra, inscriptions aux exams (jour et heure de ton campus), alertes d'échéance à 14, 7, 3 et 1 jour(s), et un court récap quotidien (à 10 h, ou à l'allumage du PC si plus tard).
 
 ## Installation
 
 ```sh
-omarchy plugin add https://github.com/<toi>/42-compagnon --enable
+omarchy plugin add https://github.com/dadoux01/omarchy-42-compagnon --enable
 ```
 
 Clique ensuite sur **42** dans la barre : un court accueil règle ton échéance, l'heure d'inscription aux exams de ton campus et les notifications. Tout se change ensuite avec l'engrenage.
 
 **Prérequis** : Python 3 (fourni avec Omarchy). Facultatif : `norminette` (`pipx install norminette`), `valgrind` et `poppler` pour les sujets (`sudo pacman -S valgrind poppler`), une CLI agentique pour l'IA tuteur.
+
+**Valgrind sous Arch** a besoin des symboles de débogage de glibc exactement à la même version que `glibc` (`pacman -Q glibc glibc-debug`). S'ils diffèrent, valgrind s'arrête sur « Cannot continue » et le panneau le signale au lieu d'afficher un faux succès.
 
 ## Connecter ton compte intra
 

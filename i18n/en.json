@@ -355,7 +355,7 @@
  "welcome.examOtherHint": "Set your campus's day and times in Settings > Exam registration.",
  "welcome.careTitle": "Taking care of yourself",
  "welcome.careText": "42 is demanding. These options are here to help, not to watch you.",
- "welcome.recapHint": "Every morning around %1:00: your 42 day in a few lines.",
+ "welcome.recapHint": "Every day at %1:00, or when your computer starts if later: your 42 day in a few lines.",
  "welcome.intraTitle": "Your 42 account",
  "welcome.intraText": "Optional: connecting the intra (read only) adds your project, evaluations and events. You can do it later in the Agenda tab.",
  "welcome.intraConnect": "Connect now",

@@ -423,12 +423,10 @@ function dueBlackholeAlert(days, blackholeAt, fired) {
 
 // ------------------------------------------------------------------ daily recap
 
-// Due once a day, from `hour` for four hours: a shell started late in the
-// morning still gets it, one started in the evening doesn't.
+// Due once a day, from `hour` until midnight: sent at `hour` when the
+// computer is on, otherwise as soon as the shell starts later that day.
 function dueRecap(now, hour, fired) {
-  var d = new Date(now)
-  var h = d.getHours()
-  if (h < hour || h >= hour + 4) return null
+  if (new Date(now).getHours() < hour) return null
   var key = "recap:" + dayKey(now)
   return (fired || []).indexOf(key) < 0 ? key : null
 }
@@ -636,7 +634,7 @@ function defaultSettings() {
     focusMinutes: 25, shortMinutes: 5, longMinutes: 15, longEvery: 4, longDayHours: 6,
     examReminders: true, examDay: 5, examTimeWinter: "18:42", examTimeSummer: "17:42",
     notifyItems: true, reminderMinutes: 15, notifyNew: true, notifyDeadline: true,
-    dailyRecap: true, recapHour: 9, checkIn: true,
+    dailyRecap: true, recapHour: 10, checkIn: true,
     aiCli: "claude",
     deadline: "", deadlineLabel: ""
   }

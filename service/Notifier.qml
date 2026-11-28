@@ -10,7 +10,7 @@ import "../Model.js" as Model
 //   item reminders     `reminderMinutes` before each evaluation, event or exam
 //   new items          an evaluation or event that appears on the intra
 //   deadline           at 14, 7, 3 and 1 day(s) before the Milestone deadline
-//   daily recap        once a morning, from `recapHour`
+//   daily recap        once a day at `recapHour`, or at startup if later
 //   subject updated    when a project session changes on the intra
 Item {
   id: notifier

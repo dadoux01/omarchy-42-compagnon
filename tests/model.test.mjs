@@ -181,12 +181,15 @@ test("sanitize keeps known keys and the ready flag", () => {
 const R = {}
 vm.runInNewContext(src + "\nObject.assign(R, { dueRecap, recapSummary })", { R })
 
-test("daily recap: once, in its window", () => {
-  assert.equal(R.dueRecap(at(2026, 11, 27, 8, 59), 9, []), null)
-  const k = R.dueRecap(at(2026, 11, 27, 9, 0), 9, [])
+test("daily recap: once a day, at its hour or at a later startup", () => {
+  assert.equal(R.dueRecap(at(2026, 11, 27, 9, 59), 10, []), null)
+  const k = R.dueRecap(at(2026, 11, 27, 10, 0), 10, [])
   assert.equal(k, "recap:2026-11-27")
-  assert.equal(R.dueRecap(at(2026, 11, 27, 10), 9, [k]), null)
-  assert.equal(R.dueRecap(at(2026, 11, 27, 13), 9, []), null)
+  assert.equal(R.dueRecap(at(2026, 11, 27, 11), 10, [k]), null)
+  // computer started in the evening, no recap yet today
+  assert.equal(R.dueRecap(at(2026, 11, 27, 21, 30), 10, []), "recap:2026-11-27")
+  // next day: due again
+  assert.equal(R.dueRecap(at(2026, 11, 28, 10, 5), 10, [k]), "recap:2026-11-28")
 })
 
 test("recap summary", () => {
