@@ -4,6 +4,8 @@ A study companion for [42](https://42.fr) students on [Omarchy](https://omarchy.
 
 *[Version française](README.fr.md)*
 
+> **Beta.** Used daily by its author, not yet by many others. Bugs and ideas are welcome in the [issues](https://github.com/dadoux01/omarchy-42-compagnon/issues).
+
 <p>
   <img src="assets/screenshots/focus.png" width="260" alt="Focus">
   <img src="assets/screenshots/study.png" width="260" alt="Study">
